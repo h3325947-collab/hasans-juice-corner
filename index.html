@@ -104,7 +104,7 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--dk);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:700}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes cart-bump{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.94)}}
-.cartbtn.bump{animation:cart-bump .42s ease}
+.cartbtn.bump{animation:cart-bump .5s ease}
 .fly-to-cart{position:fixed!important;z-index:9999!important;margin:0!important;pointer-events:none!important;object-fit:cover!important;border-radius:14px!important;will-change:transform,opacity;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cartbtn.bump{animation:none!important}}
 </style>
@@ -217,7 +217,7 @@ const find=id=>MENU.find(m=>String(m.id)===String(id));
 const ids=()=>Object.keys(cart).filter(i=>find(i)&&cart[i]>0);
 const sub=()=>ids().reduce((s,i)=>s+find(i).p*cart[i],0);
 const delivery=s=>s===0||s>=FREE?0:DEL;
-const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1600)};
+const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 
 function ctrl(id){const q=cart[id]||0;return q?`<div class="qty"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${num(q)}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}">${t("add")}</button>`}
@@ -251,7 +251,7 @@ function animateAddToCart(button){
   {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},
   {transform:`translate(${dx*.58}px,${dy*.58}px) scale(.48) rotate(12deg)`,opacity:.9,offset:.62},
   {transform:`translate(${dx}px,${dy}px) scale(.08) rotate(25deg)`,opacity:0}
- ],{duration:620,easing:"cubic-bezier(.22,.75,.25,1)"});
+ ],{duration:800,easing:"cubic-bezier(.22,.75,.25,1)"});
  animation.onfinish=()=>clone.remove();animation.oncancel=()=>clone.remove();
  target.classList.remove("bump");void target.offsetWidth;target.classList.add("bump");
  target.addEventListener("animationend",()=>target.classList.remove("bump"),{once:true});
