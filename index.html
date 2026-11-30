@@ -107,6 +107,29 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
 .cartbtn.bump{animation:cart-bump .5s ease}
 .fly-to-cart{position:fixed!important;z-index:9999!important;margin:0!important;pointer-events:none!important;object-fit:cover!important;border-radius:14px!important;will-change:transform,opacity;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cartbtn.bump{animation:none!important}}
+
+/* Order tracking */
+.track-section{padding:10px 0 54px}
+.track-card{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.track-card h2{font-size:1.8rem}
+.track-form{display:grid;gap:10px;margin-top:14px}
+.track-form label{margin:4px 0}
+.track-form button{margin-top:4px}
+.track-result{margin-top:18px}
+.track-error{color:#dc2626;font-weight:700}
+.track-meta{color:var(--mu);font-size:.9rem;margin:8px 0 16px}
+.track-steps{display:grid;gap:0;margin:18px 0 4px}
+.track-step{display:flex;gap:12px;min-height:54px;position:relative}
+.track-step:not(:last-child):before{content:"";position:absolute;left:15px;top:31px;bottom:-1px;width:2px;background:var(--ln)}
+.track-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--mu);font-weight:800;flex:none;z-index:1}
+.track-step.done .track-dot,.track-step.current .track-dot{background:#16a34a;color:white}
+.track-step.current .track-dot{box-shadow:0 0 0 4px rgba(22,163,74,.14)}
+.track-step-copy{padding:4px 0 16px}
+.track-step-copy b{display:block}
+.track-step-copy small{color:var(--mu)}
+.track-cancelled{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:10px;font-weight:700}
+.track-hint{color:var(--mu);font-size:.85rem;margin:6px 0 0}
+
 </style>
 </head>
 <body>
@@ -130,6 +153,29 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </div></section>
+
+  <section class="track-section" id="trackOrder">
+    <div class="wrap">
+      <div class="track-card">
+        <h2 id="trackTitle">Track your order</h2>
+        <p class="sub" id="trackIntro">Enter the order number from your receipt and the phone number used at checkout.</p>
+        <form class="track-form" id="trackForm">
+          <div>
+            <label for="trackNo" id="trackNoLabel">Order number</label>
+            <input id="trackNo" autocomplete="off" required placeholder="e.g. HJC-12345">
+          </div>
+          <div>
+            <label for="trackPhone" id="trackPhoneLabel">Phone number</label>
+            <input id="trackPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX">
+          </div>
+          <button class="primary" id="trackBtn" type="submit">Track order</button>
+        </form>
+        <p class="track-hint" id="trackHint">Your order number is shown on the order receipt.</p>
+        <div class="track-result" id="trackResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer><p><b data-i="brand"></b></p><p data-i="hours"></p></footer>
@@ -189,6 +235,7 @@ eName:"Enter your full name.",ePhone:"Enter a valid Bangladesh mobile number (01
 payTotal:"Total to pay on delivery",place:"Place order",thanks:"Thank you",placed:"Order placed!",
 doneMsg:(n,p)=>`Thanks, ${n}! We’ll call ${p} if we need anything. Your order is being prepared.`,backMenu:"Back to menu",
 orderNo:"Order",deliverTo:"Deliver to",payOn:"Total (pay on delivery)",added:"added",orderFail:"Could not place the order. Check your connection and try again.",
+trackTitle:"Track your order",trackIntro:"Enter the order number from your receipt and the phone number used at checkout.",trackNoLabel:"Order number",trackPhoneLabel:"Phone number",trackBtn:"Track order",trackHint:"Your order number is shown on the order receipt.",trackLoading:"Checking your order…",trackNotFound:"Order not found. Check the order number and phone number.",trackError:"Could not check the order. Please try again.",trackDate:"Order placed",trackStages:["Order Placed","Confirmed","Preparing","On the Way","Completed"],trackCancelled:"This order has been cancelled.",trackUpdated:"Current order status",
 N:{1:"Fresh Orange Juice",2:"Watermelon Splash",3:"Pineapple Punch",4:"Carrot Glow",5:"Lemon Mint Cooler",6:"Mango Smoothie",7:"Strawberry Blast",8:"Green Kiwi Boost",9:"Club Sandwich",10:"Crispy Fries"},
 D:{1:"Squeezed from sweet oranges.",2:"Cold, light and super hydrating.",3:"Sweet and tangy tropical crush.",4:"Carrot, orange and a hint of ginger.",5:"Fresh lemon, mint and crushed ice.",6:"Ripe mango blended with yogurt.",7:"Strawberries, banana and milk.",8:"Kiwi, spinach, apple and lime.",9:"Grilled chicken, egg and fresh veg.",10:"Golden fries with house seasoning."}},
 bn:{brand:"হাসান’স জুস কর্নার",menu:"মেনু",cart:"কার্ট",heroH:"অর্ডার করলেই তাজা জুস।",heroP:"কোল্ড-প্রেসড ফলের জুস, ঘন স্মুদি আর মুখরোচক স্ন্যাক্স, পৌঁছে যাবে আপনার দরজায়।",orderNow:"এখনই অর্ডার করুন",
@@ -201,6 +248,7 @@ eName:"আপনার পূর্ণ নাম লিখুন।",ePhone:"স
 payTotal:"ডেলিভারিতে পরিশোধযোগ্য",place:"অর্ডার করুন",thanks:"ধন্যবাদ",placed:"অর্ডার সম্পন্ন হয়েছে!",
 doneMsg:(n,p)=>`ধন্যবাদ, ${n}! প্রয়োজন হলে আমরা ${p} নম্বরে ফোন করব। আপনার অর্ডার তৈরি হচ্ছে।`,backMenu:"মেনুতে ফিরে যান",
 orderNo:"অর্ডার",deliverTo:"ডেলিভারির ঠিকানা",payOn:"সর্বমোট (ডেলিভারিতে পরিশোধ)",added:"যোগ হয়েছে",orderFail:"অর্ডার করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+trackTitle:"অর্ডার ট্র্যাক করুন",trackIntro:"রসিদে থাকা অর্ডার নম্বর এবং অর্ডার করার সময় ব্যবহৃত ফোন নম্বর লিখুন।",trackNoLabel:"অর্ডার নম্বর",trackPhoneLabel:"ফোন নম্বর",trackBtn:"অর্ডার ট্র্যাক করুন",trackHint:"আপনার অর্ডার নম্বর অর্ডারের রসিদে রয়েছে।",trackLoading:"অর্ডার খোঁজা হচ্ছে…",trackNotFound:"অর্ডার পাওয়া যায়নি। অর্ডার নম্বর ও ফোন নম্বর যাচাই করুন।",trackError:"অর্ডারের তথ্য পাওয়া যায়নি। আবার চেষ্টা করুন।",trackDate:"অর্ডারের সময়",trackStages:["অর্ডার করা হয়েছে","নিশ্চিত হয়েছে","তৈরি হচ্ছে","পথে আছে","সম্পন্ন হয়েছে"],trackCancelled:"এই অর্ডারটি বাতিল করা হয়েছে।",trackUpdated:"বর্তমান অর্ডার স্ট্যাটাস",
 N:{1:"তাজা কমলার জুস",2:"তরমুজের জুস",3:"আনারসের জুস",4:"গাজরের জুস",5:"লেবু-পুদিনা শরবত",6:"আমের স্মুদি",7:"স্ট্রবেরি স্মুদি",8:"কিউই গ্রিন স্মুদি",9:"ক্লাব স্যান্ডউইচ",10:"ক্রিস্পি ফ্রাই"},
 D:{1:"মিষ্টি কমলা চিপে তৈরি।",2:"ঠান্ডা, হালকা আর তৃষ্ণা মেটানো।",3:"মিষ্টি-টক ট্রপিক্যাল স্বাদ।",4:"গাজর, কমলা আর একটু আদা।",5:"তাজা লেবু, পুদিনা আর ক্রাশড আইস।",6:"পাকা আম আর দইয়ের স্মুদি।",7:"স্ট্রবেরি, কলা আর দুধ।",8:"কিউই, পালং, আপেল আর লেবু।",9:"গ্রিলড চিকেন, ডিম আর তাজা সবজি।",10:"বিশেষ মশলায় সোনালি ফ্রাই।"}}};
 // Products are loaded automatically from the Admin Dashboard via Supabase.
@@ -359,6 +407,58 @@ async function loadProducts(){
   const valid={};for(const [id,q] of Object.entries(cart)){if(find(id)&&Number(q)>0)valid[id]=Number(q)}cart=valid;save();cat="All";renderMenu();renderCart();
  }catch(err){console.error("Product loading error:",err);$("grid").innerHTML=`<div class="status" style="grid-column:1/-1">${t("loadFail")||"Could not load products."}<br><button class="add" onclick="loadProducts()">Reload</button></div>`}
 }
+
+async function checkOrderStatus(orderNo, phone){
+  const result=$("trackResult"),btn=$("trackBtn");
+  result.innerHTML="";
+  btn.disabled=true;btn.textContent=t("trackLoading");
+  try{
+    const {data,error}=await db.rpc("get_order_status",{
+      p_order_no:orderNo,
+      p_phone:ascii(phone)
+    });
+    if(error)throw error;
+    if(!data||data.error||!data.status){
+      result.innerHTML=`<p class="track-error">${safe(t("trackNotFound"))}</p>`;
+      return;
+    }
+    const status=String(data.status).toLowerCase().replace(/[\s-]+/g,"_");
+    const stages=["pending","confirmed","preparing","on_the_way","completed"];
+    const date=data.created_at?new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{
+      timeZone:"Asia/Dhaka",dateStyle:"medium",timeStyle:"short"
+    }).format(new Date(data.created_at)):"";
+    let content=`<h3>${safe(t("trackUpdated"))}: ${safe(status.replace(/_/g," "))}</h3>`;
+    content+=`<p class="track-meta">${safe(data.order_no||orderNo)}${date?" · "+safe(t("trackDate"))+": "+safe(date):""}</p>`;
+    if(status==="cancelled"){
+      content+=`<div class="track-cancelled">${safe(t("trackCancelled"))}</div>`;
+    }else{
+      const current=stages.indexOf(status);
+      content+='<div class="track-steps">';
+      stages.forEach((s,i)=>{
+        const done=current>=i;
+        content+=`<div class="track-step ${done?"done":""} ${current===i?"current":""}">
+          <span class="track-dot">${done?"✓":i+1}</span>
+          <div class="track-step-copy"><b>${safe(t("trackStages")[i])}</b>
+          ${current===i?`<small>${safe(lang==="bn"?"বর্তমান অবস্থা":"Current status")}</small>`:""}</div>
+        </div>`;
+      });
+      content+="</div>";
+    }
+    result.innerHTML=content;
+  }catch(err){
+    console.error("Order tracking error:",err);
+    result.innerHTML=`<p class="track-error">${safe(t("trackError"))}</p>`;
+  }finally{
+    btn.disabled=false;btn.textContent=t("trackBtn");
+  }
+}
+$("trackForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const no=$("trackNo").value.trim(),phone=$("trackPhone").value.trim();
+  if(!no||!phone)return;
+  checkOrderStatus(no,phone);
+});
+
 applyLang();loadSettings();loadProducts();
 </script>
 </body>
