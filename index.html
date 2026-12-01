@@ -29,8 +29,12 @@ nav a{color:#dcfce7;text-decoration:none;font-weight:700;padding:6px 6px;font-si
 .cartbtn{background:var(--g);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:700;display:flex;gap:6px;align-items:center}
 .cartbtn b{background:#fff;color:var(--gd);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
 .cartbtn svg{width:18px;height:18px}
-@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.2)}}
-.cartbtn.bump{animation:bump .45s ease}
+@keyframes bump{0%,100%{transform:scale(1);box-shadow:none}35%{transform:scale(1.16);box-shadow:0 0 0 7px rgba(134,239,172,.28)}65%{transform:scale(.96)}}
+@keyframes countPop{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}}
+@keyframes addedFlash{0%,100%{box-shadow:var(--sh)}45%{box-shadow:0 0 0 4px rgba(22,163,74,.28),var(--sh)}}
+.cartbtn.bump{animation:bump .55s cubic-bezier(.2,.8,.2,1)}
+.cartbtn.bump b{animation:countPop .55s ease}
+.item.cart-added{animation:addedFlash .65s ease}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:0;min-height:260px}
 .hero .wrap{max-width:none;width:100%;padding:0}
@@ -358,7 +362,18 @@ function renderCart(){
  if(!l.length){$("lines").innerHTML=`<div class="empty"><div style="font-size:3rem">🛒</div><p>${t("empty")}<br>${t("emptyS")}</p></div>`;$("cartFoot").style.display="none";$("sSub").textContent=$("sDel").textContent=$("sTot").textContent=$("fTot").textContent=money(0)}
  else{$("cartFoot").style.display="";$("lines").innerHTML=l.map(i=>{const m=find(i);return `<div class="line"><div class="e">${imageHTML(m)}</div><div class="t"><b>${safe(m.name)}</b><small>${money(m.p)} · ${money(m.p*cart[i])}</small></div><div class="qty"><button data-a="dec" data-id="${i}" aria-label="−">−</button><span>${num(cart[i])}</span><button data-a="inc" data-id="${i}" aria-label="+">+</button></div></div>`}).join("");$("sSub").textContent=money(s);$("sDel").textContent=d?money(d):t("free");$("sTot").textContent=$("fTot").textContent=money(s+d)}
 }
-function change(id,dl){const m=find(id);if(!m)return;cart[id]=Math.max(0,(cart[id]||0)+dl);if(!cart[id])delete cart[id];save();const c=$("ctl"+id);if(c)c.innerHTML=ctrl(id);renderCart();if(dl>0){const b=$("openCart");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");if(cart[id]===1)toast(m.name+" "+t("added"))}}
+function change(id,dl){
+ const m=find(id);if(!m)return;
+ cart[id]=Math.max(0,(cart[id]||0)+dl);if(!cart[id])delete cart[id];
+ save();const c=$("ctl"+id);if(c)c.innerHTML=ctrl(id);renderCart();
+ if(dl>0){
+  const b=$("openCart");
+  b.classList.remove("bump");
+  const item=c&&c.closest(".item");if(item){item.classList.remove("cart-added");void item.offsetWidth;item.classList.add("cart-added");}
+  void b.offsetWidth;b.classList.add("bump");
+  if(cart[id]===1)toast(m.name+" "+t("added"));
+ }
+}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){change(b.dataset.id,b.dataset.a==="inc"?1:-1);return}const c=e.target.closest(".chip");if(c){cat=c.dataset.c;renderMenu()}});
 
 /* Drawers */
