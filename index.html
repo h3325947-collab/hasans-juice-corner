@@ -25,6 +25,7 @@ nav{display:flex;gap:6px;align-items:center}
 nav a{color:#dcfce7;text-decoration:none;font-weight:700;padding:6px 6px;font-size:.95rem}
 @media(max-width:640px){nav a.hide-m{display:none}.brand span:last-child{max-width:110px}}
 .hbtn{background:transparent;border:1.5px solid #86efac;color:#fff;border-radius:99px;padding:5px 11px;font-weight:700}
+.acctbtn{display:flex;align-items:center;gap:7px;white-space:nowrap}.acct-pic{width:25px;height:25px;border-radius:50%;display:inline-grid;place-items:center;overflow:hidden;background:#dcfce7;color:#14532d;font-size:15px;flex:none}.acct-pic img{width:100%;height:100%;object-fit:cover;display:block}
 .cartbtn{background:var(--g);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:700;display:flex;gap:6px;align-items:center}
 .cartbtn b{background:#fff;color:var(--gd);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
 .cartbtn svg{width:18px;height:18px}
@@ -116,7 +117,10 @@ input:focus,textarea:focus{border-color:var(--g);outline:none}
 .ord .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800}
 .ord small{color:var(--mu);display:block}
 .ord summary{list-style:none;cursor:pointer}.ord summary::-webkit-details-marker{display:none}.ord .det{border-top:1px solid var(--ln);margin-top:10px;padding-top:8px}.ord .li{display:flex;justify-content:space-between;gap:8px;margin:2px 0}
-.pcard{background:linear-gradient(150deg,#14532d,#16a34a);color:#fff;border-radius:20px;padding:22px 16px 16px;text-align:center;box-shadow:var(--sh)}
+.pcard{position:relative;background:linear-gradient(150deg,#14532d,#16a34a);color:#fff;border-radius:20px;padding:22px 16px 16px;text-align:center;box-shadow:var(--sh)}
+.profile-menu-btn{position:absolute;right:12px;top:12px;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.12);color:#fff;font-size:25px;line-height:1;padding:0}
+.profile-actions{margin:12px 0 16px;padding:16px;background:var(--card);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh)}
+.profile-actions[hidden]{display:none}.profile-actions h4{margin:0 0 8px}.profile-actions .avrow{margin-bottom:10px}.profile-actions .link{margin:0}.profile-actions .hint{margin-bottom:0}
 .pcard h3{font-size:1.4rem;margin-top:10px}.pcphone{color:#dcfce7;font-weight:700}.pcard small{color:#bbf7d0}
 .avwrap{position:relative;width:104px;height:104px;margin:0 auto}
 .av{width:104px;height:104px;border-radius:50%;border:4px solid #fff;background:var(--pale);color:var(--gd);display:grid;place-items:center;font:800 2.4rem "Baloo 2",sans-serif;overflow:hidden}
@@ -152,7 +156,7 @@ h4{margin:18px 0 4px;font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-s
     <a href="#menu" class="hide-m" data-i="menu"></a>
     <a href="#trackOrder" class="hide-m" data-i="trackNav"></a>
     <button class="hbtn" id="lang" aria-label="Language"></button>
-    <button class="hbtn" id="openAcct" aria-label="Account">👤 <span id="acctLbl"></span></button>
+    <button class="hbtn acctbtn" id="openAcct" aria-label="Account"><span class="acct-pic" id="acctPic">👤</span><span id="acctLbl"></span></button>
     <button class="cartbtn" id="openCart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 016 0"/></svg><b id="count">0</b></button>
   </nav>
 </div></header>
@@ -247,18 +251,21 @@ h4{margin:18px 0 4px;font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-s
   </form>
   <div class="pane dbody" id="aMe">
     <div class="pcard">
+      <button type="button" class="profile-menu-btn" id="profileMenuBtn" aria-label="Profile options" aria-expanded="false">⋮</button>
       <div class="avwrap"><div class="av" id="avBox"></div><button type="button" class="avbtn" id="avPick" aria-label="Change photo">📷</button><input type="file" id="avFile" accept="image/*" hidden></div>
       <h3 id="pcName"></h3><div class="pcphone" id="mePhone"></div><small id="pcSince"></small>
       <div class="pstats"><div><b id="stOrd">0</b><span data-i="stOrders"></span></div><div><b id="stAct">0</b><span data-i="stActive"></span></div><div><b id="stLast">–</b><span data-i="stLast"></span></div></div>
     </div>
     <p class="err" id="eProf"></p>
-    <div class="avrow"><button type="button" class="link" id="avDel" data-i="removePhoto"></button><small id="avNote"></small></div>
-    <h4 data-i="personal"></h4>
-    <label for="pName" data-i="name"></label><input id="pName" autocomplete="name"><p class="err" id="ePName"></p>
-    <label for="pPhone" data-i="profPhone"></label><input id="pPhone" type="tel" readonly>
-    <label for="pAddr" data-i="addr"></label><textarea id="pAddr" rows="2"></textarea>
-    <button class="primary" id="saveProf" style="margin-top:10px" data-i="saveProf"></button>
-    <p class="hint" data-i="profHint"></p>
+    <div class="profile-actions" id="profileActions" hidden>
+      <div class="avrow"><button type="button" class="link" id="avDel" data-i="removePhoto"></button><small id="avNote"></small></div>
+      <h4 data-i="personal"></h4>
+      <label for="pName" data-i="name"></label><input id="pName" autocomplete="name"><p class="err" id="ePName"></p>
+      <label for="pPhone" data-i="profPhone"></label><input id="pPhone" type="tel" readonly>
+      <label for="pAddr" data-i="addr"></label><textarea id="pAddr" rows="2"></textarea>
+      <button class="primary" id="saveProf" style="margin-top:10px" data-i="saveProf"></button>
+      <p class="hint" data-i="profHint"></p>
+    </div>
     <h4 data-i="myOrders"></h4>
     <div id="myOrders"></div>
     <button class="sec" id="refOrders" data-i="refresh"></button>
@@ -353,8 +360,8 @@ function showScrim(){$("scrim").classList.add("on")}
 function openCart(){closeAcct(true);view("cart");renderCart();$("drawer").classList.add("on");showScrim()}
 function closeCart(k){$("drawer").classList.remove("on");if(!k&&!$("acct").classList.contains("on"))$("scrim").classList.remove("on")}
 let av="aLogin";
-function aview(v){av=v;panes(["aLogin","aReg","aMe"],v);$("atitle").textContent=t(v==="aMe"?"account":v==="aReg"?"regTitle":"login")}
-function openAcct(){closeCart(true);aview(user?"aMe":"aLogin");if(user){fillProfile();loadOrders()}$("acct").classList.add("on");showScrim()}
+function aview(v){av=v;panes(["aLogin","aReg","aMe"],v);$("atitle").textContent=t(v==="aMe"?"profile":v==="aReg"?"regTitle":"login")}
+function openAcct(){closeCart(true);aview(user?"aMe":"aLogin");if(user){$("profileActions").hidden=true;$("profileMenuBtn").setAttribute("aria-expanded","false");fillProfile();loadOrders()}$("acct").classList.add("on");showScrim()}
 function closeAcct(k){$("acct").classList.remove("on");if(!k&&!$("drawer").classList.contains("on"))$("scrim").classList.remove("on")}
 $("openCart").onclick=openCart;$("closeCart").onclick=()=>closeCart();$("openAcct").onclick=openAcct;$("closeAcct").onclick=()=>closeAcct();
 $("scrim").onclick=()=>{closeCart();closeAcct()};
@@ -467,7 +474,7 @@ $("aReg").addEventListener("submit",async e=>{
 });
 $("logout").onclick=async()=>{try{await db.auth.signOut()}catch(e){}try{localStorage.removeItem("hjc-lp")}catch(x){}toast(t("loggedOut"));$("vForm").reset();aview("aLogin")};
 function setUser(u){
- const was=user&&user.id;user=u||null;$("acctLbl").textContent=user?t("account"):t("login");
+ const was=user&&user.id;user=u||null;updateAccountButton();
  if(user){if(was!==user.id)loadProfile()}
  else{prof=null;$("myOrders").innerHTML="";if($("acct").classList.contains("on")&&av==="aMe")aview("aLogin")}
 }
@@ -511,15 +518,20 @@ function fillProfile(){
 function cloudAv(){return !!(prof&&("avatar_url" in prof))}
 function avKey(){return "hjc-av-"+(user&&user.id)}
 function avSrc(){let l="";try{l=localStorage.getItem(avKey())||""}catch(e){}return (prof&&prof.avatar_url)||l}
+function updateAccountButton(){
+ $("acctLbl").textContent=user?t("profile"):t("login");
+ const src=user?avSrc():"";$("acctPic").innerHTML=src?`<img src="${safe(src)}" alt="">`:"👤";
+}
 function paintAvatar(){
  const src=user?avSrc():"",n=(getProf().name||"?").trim();
  $("avBox").innerHTML=src?`<img src="${safe(src)}" alt="" onerror="this.remove()">`:safe((n[0]||"?").toUpperCase());
- $("avDel").style.display=src?"":"none";$("avNote").textContent=cloudAv()?"":t("avLocal");
+ $("avDel").style.display=src?"":"none";$("avNote").textContent=cloudAv()?"":t("avLocal");updateAccountButton();
 }
 function resizeImg(file){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
  im.onload=()=>{URL.revokeObjectURL(u);const S=256,c=document.createElement("canvas");c.width=c.height=S;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);c.toBlob(b=>b?ok(b):no(new Error("blob")),"image/jpeg",.85)};
  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error("img"))};im.src=u})}
 const blobToDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+$("profileMenuBtn").onclick=()=>{const panel=$("profileActions"),opening=panel.hidden;panel.hidden=!opening;$("profileMenuBtn").setAttribute("aria-expanded",String(opening));};
 $("avPick").onclick=()=>profOk?$("avFile").click():($("eProf").textContent=t("profMissing"));
 $("avFile").onchange=async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!user)return;
@@ -608,11 +620,11 @@ function applyLang(){
  document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});
  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
  $("lang").textContent=lang==="en"?"বাংলা":"English";
- $("trackBtn").textContent=t("trackBtn");$("acctLbl").textContent=user?t("account"):t("login");
+ $("trackBtn").textContent=t("trackBtn");updateAccountButton();
  $("perks").innerHTML=["🍋","🚚","💵"].map((ic,i)=>`<div class="perk"><i>${ic}</i><span>${t("p"+(i+1))}<small>${t("p"+(i+1)+"s")}</small></span></div>`).join("");
  updateBrandAssets();
  $("dtitle").textContent=t(cur==="cart"?"cartT":cur==="form"?"checkout":"thanks");
- $("atitle").textContent=t(av==="aMe"?"account":av==="aReg"?"regTitle":"login");
+ $("atitle").textContent=t(av==="aMe"?"profile":av==="aReg"?"regTitle":"login");
  renderMenu();renderCart();if(user&&av==="aMe")loadOrders();
 }
 $("lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("hjc-lang",lang)}catch(e){}applyLang()};
