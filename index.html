@@ -6,139 +6,145 @@
 <title>Hasan’s Juice Corner</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-.pic img{width:100%;height:100%;object-fit:cover}.pic .emoji{font-size:5rem}.line .e img{width:100%;height:100%;object-fit:cover}.line .e .emoji{font-size:2rem}.showcase .art-emoji{font-size:3rem}
-.brand .logo-img{width:30px;height:30px;object-fit:contain;border-radius:7px;flex:none}
-.showcase .banner-img{width:100%;height:190px;object-fit:cover;border-radius:18px;display:block}
-.brand .logo-img{width:30px;height:30px;object-fit:contain;border-radius:7px;flex:none}
-.showcase .banner-img{width:100%;height:190px;object-fit:cover;border-radius:18px;display:block}
-
-:root{--or:#f97316;--ord:#c2410c;--dk:#7c2d12;--peach:#ffedd5;--bg:#fffaf5;--card:#fff;--tx:#2b1a0e;--mu:#7a6552;--ln:#f3dcc6;--sh:0 1px 2px rgba(124,45,18,.08),0 8px 24px rgba(249,115,22,.12);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c120a;--card:#291a0f;--tx:#fff3e8;--mu:#cdb59f;--ln:#4a3220;--peach:#3a2412;--ord:#fdba74;--sh:0 8px 24px rgba(0,0,0,.4)}}
-:root[data-theme="dark"]{--bg:#1c120a;--card:#291a0f;--tx:#fff3e8;--mu:#cdb59f;--ln:#4a3220;--peach:#3a2412;--ord:#fdba74;--sh:0 8px 24px rgba(0,0,0,.4)}
+:root{--g:#16a34a;--gd:#14532d;--gm:#15803d;--pale:#dcfce7;--bg:#f6fdf8;--card:#fff;--tx:#10281a;--mu:#5b7566;--ln:#d5ecdc;--sh:0 1px 2px rgba(20,83,45,.08),0 10px 28px rgba(22,163,74,.13);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a12;--card:#13271b;--tx:#eafbf0;--mu:#a5c4b2;--ln:#24402f;--pale:#1b3a29;--gm:#86efac;--sh:0 8px 24px rgba(0,0,0,.45)}}
 *,*::before,*::after{box-sizing:inherit}
-html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Nunito","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--dk);z-index:30}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--gd);z-index:30}
 h1,h2,h3{font-family:"Baloo 2","Noto Sans Bengali",system-ui,sans-serif;margin:0;line-height:1.2}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--dk);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:8px}
-.brand{font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-weight:800;font-size:1.2rem;display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;min-width:0}
-.brand svg{width:30px;height:30px;flex:none}
-nav{display:flex;gap:8px;align-items:center}
-nav a{color:#ffedd5;text-decoration:none;font-weight:700;padding:6px 8px}
-.lang{background:transparent;border:1.5px solid #fdba74;color:#fff;border-radius:99px;padding:5px 12px;font-weight:700}
-.cartbtn{background:var(--or);color:#fff;border:0;border-radius:99px;padding:8px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
-.cartbtn b{background:#fff;color:var(--ord);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
-:root[data-theme="dark"] .cartbtn b,:root:not([data-theme="light"]) .cartbtn b{color:#7c2d12}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--gd);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.22)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:6px}
+.brand{font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-weight:800;font-size:1.1rem;display:flex;gap:8px;align-items:center;color:#fff;text-decoration:none;min-width:0}
+.brand .logo-img{width:30px;height:30px;object-fit:contain;border-radius:7px;flex:none}
+.brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;gap:6px;align-items:center}
+nav a{color:#dcfce7;text-decoration:none;font-weight:700;padding:6px 6px;font-size:.95rem}
+@media(max-width:640px){nav a.hide-m{display:none}.brand span:last-child{max-width:110px}}
+.hbtn{background:transparent;border:1.5px solid #86efac;color:#fff;border-radius:99px;padding:5px 11px;font-weight:700}
+.cartbtn{background:var(--g);color:#fff;border:0;border-radius:99px;padding:8px 13px;font-weight:700;display:flex;gap:6px;align-items:center}
+.cartbtn b{background:#fff;color:var(--gd);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
 .cartbtn svg{width:18px;height:18px}
-.hero{background:radial-gradient(circle at 85% 20%,#fb923c 0,transparent 45%),linear-gradient(150deg,#ea580c,#f97316);color:#fff;padding:48px 0 88px}
-.hero .wrap{display:grid;gap:28px;align-items:center}
+@keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.2)}}
+.cartbtn.bump{animation:bump .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{background:radial-gradient(circle at 85% 15%,#4ade80 0,transparent 45%),linear-gradient(150deg,#14532d,#16a34a);color:#fff;padding:46px 0 90px}
+.hero .wrap{display:grid;gap:26px;align-items:center}
 @media(min-width:760px){.hero .wrap{grid-template-columns:1.1fr 1fr}}
-.hero h1{font-size:clamp(2.1rem,7vw,3.5rem);font-weight:800}
-.hero p{font-size:1.1rem;max-width:36ch;margin:14px 0 24px;color:#ffedd5}
-.cta{display:inline-block;background:#fff;color:#9a3412;font-weight:800;border-radius:12px;padding:14px 28px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.2)}
-.showcase{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:18px;display:flex;justify-content:center;align-items:flex-end;max-width:380px;justify-self:center;width:100%}
-.showcase svg{width:34%;height:auto}.showcase svg:nth-child(2){width:42%;margin:0 -4%}
-.perkbar{margin-top:-44px;position:relative;z-index:2}
+.hero h1{font-size:clamp(2.1rem,7vw,3.5rem);font-weight:800;animation:rise .6s both}
+.hero p{font-size:1.1rem;max-width:36ch;margin:14px 0 24px;color:#dcfce7;animation:rise .6s .1s both}
+.cta{display:inline-block;background:#fff;color:var(--gd);font-weight:800;border-radius:12px;padding:14px 28px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .2s;animation:rise .6s .2s both}
+.cta:hover{transform:translateY(-2px)}
+.showcase{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:16px;display:flex;justify-content:center;align-items:center;gap:10px;max-width:380px;justify-self:center;width:100%;min-height:150px;overflow:hidden}
+.art-emoji{font-size:3.2rem}
+.banner-img{width:100%;height:190px;object-fit:cover;border-radius:18px;display:block}
+.perkbar{margin-top:-46px;position:relative;z-index:2}
 .perkbar .box{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .perk{display:flex;gap:12px;align-items:center;font-weight:700}
-.perk i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--peach);display:grid;place-items:center}
-.perk i svg{width:20px;height:20px}
+.perk i{flex:none;width:42px;height:42px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-style:normal;font-size:1.3rem}
 .perk small{display:block;color:var(--mu);font-weight:400}
-section.menu{padding:44px 0 64px}
-section.menu h2{font-size:2rem}
-.sub{color:var(--mu);margin:4px 0 18px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:10px}
+section.menu{padding:42px 0 50px}
+section.menu h2,.track-card h2{font-size:2rem}
+.sub{color:var(--mu);margin:4px 0 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:8px}
 .chip{border:1.5px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 18px;font-weight:700;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--dk);border-color:var(--dk);color:#fff}
+.chip[aria-pressed="true"]{background:var(--gd);border-color:var(--gd);color:#fff}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.item{background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
-.pic{height:170px;display:grid;place-items:end center;background:radial-gradient(ellipse at 50% 90%,#fed7aa 0,var(--peach) 70%);padding-top:12px}
-.pic svg{height:100%;width:auto}
+.item{background:var(--card);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s;animation:rise .45s both}
+.item:hover{transform:translateY(-4px)}
+.pic{height:170px;display:grid;place-items:center;background:linear-gradient(160deg,var(--pale),var(--card));overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic .emoji{font-size:5rem}
 .item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .item h3{font-size:1.15rem}
 .item p{margin:0;color:var(--mu);font-size:.9rem;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-.price{font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-weight:800;font-size:1.3rem;color:var(--ord)}
-.add{background:var(--or);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700}
-.add:hover{background:#ea580c}
-.qty{display:inline-flex;align-items:center;background:var(--peach);border-radius:10px;padding:3px}
-.qty button{width:32px;height:32px;border-radius:8px;border:0;background:var(--or);color:#fff;font-size:1.2rem;font-weight:800;line-height:1}
-.qty span{min-width:32px;text-align:center;font-weight:800;color:var(--tx)}
-footer{background:var(--dk);color:#ffedd5;padding:30px 0;text-align:center}
+.price{font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-weight:800;font-size:1.3rem;color:var(--gm)}
+.add{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700}
+.add:hover{background:var(--gm)}
+.qty{display:inline-flex;align-items:center;background:var(--pale);border-radius:10px;padding:3px}
+.qty button{width:32px;height:32px;border-radius:8px;border:0;background:var(--g);color:#fff;font-size:1.2rem;font-weight:800;line-height:1}
+.qty span{min-width:32px;text-align:center;font-weight:800}
+.status{text-align:center;color:var(--mu);padding:30px 0}
+.spin{width:34px;height:34px;border:4px solid var(--ln);border-top-color:var(--g);border-radius:50%;margin:0 auto 10px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{background:var(--gd);color:#dcfce7;padding:30px 0;text-align:center}
 footer p{margin:4px 0}
-.scrim{position:fixed;inset:0;background:rgba(40,20,5,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim{position:fixed;inset:0;background:rgba(5,30,15,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;z-index:50;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;left:0;right:0;bottom:0;max-height:92%;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .25s;padding-bottom:env(safe-area-inset-bottom,0px)}
-.drawer.on{transform:none}
+.drawer{position:fixed;z-index:50;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;left:0;right:0;bottom:0;max-height:92%;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .25s;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
 @media(min-width:760px){.drawer{left:auto;top:0;width:430px;max-height:none;border-radius:22px 0 0 22px;transform:translateX(105%)}.drawer.on{transform:none}}
 .dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--ln)}
 .dhead h2{font-size:1.4rem}
-.x{background:var(--peach);border:0;border-radius:10px;width:36px;height:36px;font-size:1.1rem;color:var(--tx)}
-.dbody{overflow:auto;padding:14px 18px;flex:1}
+.x{background:var(--pale);border:0;border-radius:10px;width:36px;height:36px;font-size:1.1rem;color:var(--tx)}
+.dbody{overflow:auto;padding:14px 18px;flex:1;min-height:0}
+.pane{display:none;flex-direction:column;min-height:0;flex:1}
+.pane.on{display:flex}
 .line{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
-.line .e{background:var(--peach);border-radius:12px;width:60px;height:60px;display:grid;place-items:end center;overflow:hidden;padding-top:4px}
-.line .e svg{height:100%;width:auto}
+.line .e{background:var(--pale);border-radius:12px;width:60px;height:60px;display:grid;place-items:center;overflow:hidden;flex:none}
+.line .e img{width:100%;height:100%;object-fit:cover}
+.line .e .emoji{font-size:2rem}
 .line .t{flex:1;min-width:0}.line .t b{display:block}.line .t small{color:var(--mu)}
 .empty{text-align:center;padding:36px 10px;color:var(--mu)}
-.empty svg{width:70px;height:70px;opacity:.9}
 .dfoot{padding:14px 18px;border-top:1px solid var(--ln);background:var(--card)}
 .sum{display:flex;justify-content:space-between;margin:2px 0;color:var(--mu)}
 .sum.total{color:var(--tx);font-weight:800;font-size:1.15rem;margin:8px 0 12px}
-.primary{width:100%;background:var(--or);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1rem}
-.link{background:none;border:0;color:var(--ord);font-weight:700;padding:8px 0}
+.primary{width:100%;background:var(--g);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1rem;transition:background .2s}
+.primary:hover{background:var(--gm)}
+.primary:disabled{opacity:.6;cursor:wait}
+.sec{width:100%;background:var(--pale);color:var(--tx);border:0;border-radius:12px;padding:12px;font-weight:700;margin-top:8px}
+.link{background:none;border:0;color:var(--gm);font-weight:700;padding:8px 0}
 label{display:block;font-weight:700;margin:12px 0 4px}
 input,textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx)}
-input:focus,textarea:focus{border-color:var(--or);outline:none}
+input:focus,textarea:focus{border-color:var(--g);outline:none}
+.otp{letter-spacing:.5em;text-align:center;font-size:1.4rem;font-weight:800}
 .err{color:#dc2626;font-size:.85rem;min-height:1.1em;margin:2px 0 0}
 .hint{color:var(--mu);font-size:.8rem;margin:2px 0 0}
 .done{text-align:center;padding:26px 6px}
-.ok{width:76px;height:76px;border-radius:50%;background:#16a34a;display:grid;place-items:center;margin:0 auto 8px}
+.ok{width:76px;height:76px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:0 auto 8px}
 .ok svg{width:40px;height:40px}
 .done h3{font-size:1.7rem;margin:8px 0}
 .receipt{background:var(--card);border:1.5px dashed var(--ln);border-radius:14px;padding:14px;text-align:left;margin:16px 0;font-size:.95rem}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--dk);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gd);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:700;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@keyframes cart-bump{0%,100%{transform:scale(1)}35%{transform:scale(1.22)}65%{transform:scale(.94)}}
-.cartbtn.bump{animation:cart-bump .5s ease}
-.fly-to-cart{position:fixed!important;z-index:9999!important;margin:0!important;pointer-events:none!important;object-fit:cover!important;border-radius:14px!important;will-change:transform,opacity;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.cartbtn.bump{animation:none!important}}
-
-/* Order tracking */
-.track-section{padding:10px 0 54px}
+.toast.bad{background:#b91c1c}
+.ord{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.ord .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800}
+.ord small{color:var(--mu);display:block}
+.ord summary{list-style:none;cursor:pointer}.ord summary::-webkit-details-marker{display:none}.ord .det{border-top:1px solid var(--ln);margin-top:10px;padding-top:8px}.ord .li{display:flex;justify-content:space-between;gap:8px;margin:2px 0}
+.badge{background:var(--pale);color:var(--gm);border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.badge.cancelled{background:#fee2e2;color:#b91c1c}
+h4{margin:18px 0 4px;font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-size:1.15rem}
+.track-section{padding:0 0 54px}
 .track-card{max-width:680px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.track-card h2{font-size:1.8rem}
-.track-form{display:grid;gap:10px;margin-top:14px}
+.track-form{display:grid;gap:10px;margin-top:10px}
 .track-form label{margin:4px 0}
-.track-form button{margin-top:4px}
-.track-result{margin-top:18px}
 .track-error{color:#dc2626;font-weight:700}
-.track-meta{color:var(--mu);font-size:.9rem;margin:8px 0 16px}
-.track-steps{display:grid;gap:0;margin:18px 0 4px}
+.track-meta{color:var(--mu);font-size:.9rem;margin:8px 0 12px}
+.track-steps{display:grid;margin:14px 0 4px}
 .track-step{display:flex;gap:12px;min-height:54px;position:relative}
 .track-step:not(:last-child):before{content:"";position:absolute;left:15px;top:31px;bottom:-1px;width:2px;background:var(--ln)}
-.track-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--peach);color:var(--mu);font-weight:800;flex:none;z-index:1}
-.track-step.done .track-dot,.track-step.current .track-dot{background:#16a34a;color:white}
-.track-step.current .track-dot{box-shadow:0 0 0 4px rgba(22,163,74,.14)}
-.track-step-copy{padding:4px 0 16px}
-.track-step-copy b{display:block}
-.track-step-copy small{color:var(--mu)}
+.track-dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--mu);font-weight:800;flex:none;z-index:1}
+.track-step.done .track-dot{background:var(--g);color:#fff}
+.track-step.current .track-dot{box-shadow:0 0 0 4px rgba(22,163,74,.2)}
+.track-step-copy{padding:4px 0 16px}.track-step-copy b{display:block}.track-step-copy small{color:var(--mu)}
 .track-cancelled{background:#fef2f2;color:#b91c1c;padding:12px;border-radius:10px;font-weight:700}
-.track-hint{color:var(--mu);font-size:.85rem;margin:6px 0 0}
-
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="#top"><span id="logo"></span><span data-i="brand"></span></a>
   <nav>
-    <a href="#menu" data-i="menu"></a>
-    <button class="lang" id="lang" aria-label="Language"></button>
-    <button class="cartbtn" id="openCart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 016 0"/></svg><span data-i="cart"></span><b id="count">0</b></button>
+    <a href="#menu" class="hide-m" data-i="menu"></a>
+    <a href="#trackOrder" class="hide-m" data-i="trackNav"></a>
+    <button class="hbtn" id="lang" aria-label="Language"></button>
+    <button class="hbtn" id="openAcct" aria-label="Account">👤 <span id="acctLbl"></span></button>
+    <button class="cartbtn" id="openCart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 016 0"/></svg><b id="count">0</b></button>
   </nav>
 </div></header>
 
@@ -153,37 +159,25 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </div></section>
-
-  <section class="track-section" id="trackOrder">
-    <div class="wrap">
-      <div class="track-card">
-        <h2 id="trackTitle">Track your order</h2>
-        <p class="sub" id="trackIntro">Enter the order number from your receipt and the phone number used at checkout.</p>
-        <form class="track-form" id="trackForm">
-          <div>
-            <label for="trackNo" id="trackNoLabel">Order number</label>
-            <input id="trackNo" autocomplete="off" required placeholder="e.g. HJC-12345">
-          </div>
-          <div>
-            <label for="trackPhone" id="trackPhoneLabel">Phone number</label>
-            <input id="trackPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX">
-          </div>
-          <button class="primary" id="trackBtn" type="submit">Track order</button>
-        </form>
-        <p class="track-hint" id="trackHint">Your order number is shown on the order receipt.</p>
-        <div class="track-result" id="trackResult" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
+  <section class="track-section" id="trackOrder"><div class="wrap"><div class="track-card">
+    <h2 data-i="trackTitle"></h2>
+    <p class="sub" data-i="trackIntro"></p>
+    <form class="track-form" id="trackForm">
+      <div><label for="trackNo" data-i="trackNoLabel"></label><input id="trackNo" autocomplete="off" required placeholder="HJC-12345"></div>
+      <div><label for="trackPhone" data-i="trackPhoneLabel"></label><input id="trackPhone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX"></div>
+      <button class="primary" id="trackBtn" type="submit"></button>
+    </form>
+    <p class="hint" data-i="trackHint"></p>
+    <div id="trackResult" aria-live="polite"></div>
+  </div></div></section>
 </main>
-
 <footer><p><b data-i="brand"></b></p><p data-i="hours"></p></footer>
 
 <div class="scrim" id="scrim"></div>
+
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true">
   <div class="dhead"><h2 id="dtitle"></h2><button class="x" id="closeCart" aria-label="Close">✕</button></div>
-  <div id="vCart" style="display:flex;flex-direction:column;min-height:0;flex:1">
+  <div class="pane on" id="vCart">
     <div class="dbody" id="lines"></div>
     <div class="dfoot" id="cartFoot">
       <div class="sum"><span data-i="sub"></span><span id="sSub"></span></div>
@@ -192,7 +186,7 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
       <button class="primary" id="toCheckout" data-i="goCheckout"></button>
     </div>
   </div>
-  <form id="vForm" style="display:none;flex-direction:column;min-height:0;flex:1" novalidate>
+  <form class="pane" id="vForm" novalidate>
     <div class="dbody">
       <button type="button" class="link" id="back" data-i="back"></button>
       <label for="fName" data-i="name"></label>
@@ -206,259 +200,383 @@ input:focus,textarea:focus{border-color:var(--or);outline:none}
     </div>
     <div class="dfoot">
       <div class="sum total"><span data-i="payTotal"></span><span id="fTot"></span></div>
-      <button class="primary" type="submit" data-i="place"></button>
+      <button class="primary" id="placeBtn" type="submit" data-i="place"></button>
     </div>
   </form>
-  <div id="vDone" class="dbody" style="display:none"><div class="done">
+  <div class="pane dbody" id="vDone"><div class="done">
     <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
     <h3 data-i="placed"></h3><p id="doneMsg"></p><div class="receipt" id="receipt"></div>
-    <button class="primary" id="newOrder" data-i="backMenu"></button>
+    <button class="primary" id="trackNow" data-i="trackThis"></button>
+    <button class="sec" id="newOrder" data-i="backMenu"></button>
   </div></div>
+</aside>
+
+<aside class="drawer" id="acct" role="dialog" aria-modal="true">
+  <div class="dhead"><h2 id="atitle"></h2><button class="x" id="closeAcct" aria-label="Close">✕</button></div>
+  <form class="pane dbody" id="aLogin" novalidate>
+    <p class="sub" data-i="loginIntro"></p>
+    <label for="lPhone" data-i="phone"></label>
+    <input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><p class="err" id="eLPhone"></p>
+    <label for="lPass" data-i="password"></label>
+    <input id="lPass" type="password" autocomplete="current-password"><p class="err" id="eLPass"></p>
+    <p class="err" id="eLogin"></p>
+    <button class="primary" id="loginBtn" type="submit" data-i="loginBtn"></button>
+    <button type="button" class="link" id="toReg" data-i="toReg"></button>
+  </form>
+  <form class="pane dbody" id="aReg" novalidate>
+    <label for="rName" data-i="name"></label>
+    <input id="rName" autocomplete="name" data-p="phName"><p class="err" id="eRName"></p>
+    <label for="rPhone" data-i="phone"></label>
+    <input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><p class="err" id="eRPhone"></p>
+    <label for="rPass" data-i="password"></label>
+    <input id="rPass" type="password" autocomplete="new-password"><p class="err" id="eRPass"></p>
+    <label for="rPass2" data-i="confirmPass"></label>
+    <input id="rPass2" type="password" autocomplete="new-password"><p class="err" id="eRPass2"></p>
+    <p class="err" id="eReg"></p>
+    <button class="primary" id="regBtn" type="submit" data-i="regBtn"></button>
+    <button type="button" class="link" id="toLogin" data-i="toLogin"></button>
+  </form>
+  <div class="pane dbody" id="aMe">
+    <p class="sub"><b id="mePhone"></b></p>
+    <p class="err" id="eProf"></p>
+    <h4 data-i="profile"></h4>
+    <label for="pName" data-i="name"></label><input id="pName" autocomplete="name"><p class="err" id="ePName"></p>
+    <label for="pPhone" data-i="profPhone"></label><input id="pPhone" type="tel" readonly>
+    <label for="pAddr" data-i="addr"></label><textarea id="pAddr" rows="2"></textarea>
+    <button class="primary" id="saveProf" style="margin-top:10px" data-i="saveProf"></button>
+    <p class="hint" data-i="profHint"></p>
+    <h4 data-i="myOrders"></h4>
+    <div id="myOrders"></div>
+    <button class="sec" id="refOrders" data-i="refresh"></button>
+    <button class="sec" id="logout" data-i="logout"></button>
+  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-let DEL=20, FREE=800, SITE_LOGO='', SITE_BANNER='';
+let DEL=20,FREE=800,SITE_LOGO="",SITE_BANNER="";
 const SUPABASE_URL="https://oanxbfiqapfvyhnvfthh.supabase.co";
 const SUPABASE_KEY="sb_publishable_cbxCggS5KycwrU0FadPnQQ_H_t7G22I";
 const FN_URL=SUPABASE_URL+"/functions/v1/place-order";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const STAGES=["pending","confirmed","preparing","on_the_way","completed"];
 const T={
-en:{brand:"Hasan’s Juice Corner",menu:"Menu",cart:"Cart",heroH:"Fresh juice, squeezed to order.",heroP:"Cold-pressed fruit, thick smoothies and quick bites, delivered to your door.",orderNow:"Order now",
-p1:"100% fresh fruit",p1s:"No added sugar",p2:"Fast delivery",p2s:"Free over ৳800",p3:"Pay on delivery",p3s:"Cash at your door",
-menuH:"Our menu",menuSub:"Tap Add to start your order.",All:"All",Juices:"Juices",Smoothies:"Smoothies",Bites:"Bites",add:"Add",
+en:{brand:"Hasan’s Juice Corner",menu:"Menu",trackNav:"Track",cart:"Cart",heroH:"Fresh juice, squeezed to order.",heroP:"Cold-pressed fruit, thick smoothies and quick bites, delivered to your door.",orderNow:"Order now",
+p1:"100% fresh fruit",p1s:"No added sugar",p2:"Fast delivery",p3:"Pay on delivery",p3s:"Cash at your door",
+menuH:"Our menu",menuSub:"Tap Add to start your order.",All:"All",add:"Add",loading:"Loading products…",loadFail:"Could not load products.",reload:"Reload",noProducts:"No products available",
 hours:"Open daily, 9 AM to 11 PM",cartT:"Your cart",empty:"Your cart is empty.",emptyS:"Add a drink to get started.",sub:"Subtotal",del:"Delivery",free:"Free",total:"Total",
 goCheckout:"Go to checkout",checkout:"Checkout",back:"← Back to cart",name:"Full name",phone:"Phone number",phoneHint:"Bangladesh mobile, e.g. 01712 345678 or +8801712345678",
 addr:"Delivery address",note:"Note for the kitchen (optional)",phName:"Your name",phAddr:"House, road, area, city",phNote:"Less ice, no sugar…",
 eName:"Enter your full name.",ePhone:"Enter a valid Bangladesh mobile number (01XXXXXXXXX).",eAddr:"Enter your full delivery address.",
 payTotal:"Total to pay on delivery",place:"Place order",thanks:"Thank you",placed:"Order placed!",
-doneMsg:(n,p)=>`Thanks, ${n}! We’ll call ${p} if we need anything. Your order is being prepared.`,backMenu:"Back to menu",
+doneMsg:(n,p)=>`Thanks, ${n}! We’ll call ${p} if we need anything. Your order is being prepared.`,backMenu:"Back to menu",trackThis:"Track this order",
 orderNo:"Order",deliverTo:"Deliver to",payOn:"Total (pay on delivery)",added:"added",orderFail:"Could not place the order. Check your connection and try again.",
-trackTitle:"Track your order",trackIntro:"Enter the order number from your receipt and the phone number used at checkout.",trackNoLabel:"Order number",trackPhoneLabel:"Phone number",trackBtn:"Track order",trackHint:"Your order number is shown on the order receipt.",trackLoading:"Checking your order…",trackNotFound:"Order not found. Check the order number and phone number.",trackError:"Could not check the order. Please try again.",trackDate:"Order placed",trackStages:["Order Placed","Confirmed","Preparing","On the Way","Completed"],trackCancelled:"This order has been cancelled.",trackUpdated:"Current order status",
-N:{1:"Fresh Orange Juice",2:"Watermelon Splash",3:"Pineapple Punch",4:"Carrot Glow",5:"Lemon Mint Cooler",6:"Mango Smoothie",7:"Strawberry Blast",8:"Green Kiwi Boost",9:"Club Sandwich",10:"Crispy Fries"},
-D:{1:"Squeezed from sweet oranges.",2:"Cold, light and super hydrating.",3:"Sweet and tangy tropical crush.",4:"Carrot, orange and a hint of ginger.",5:"Fresh lemon, mint and crushed ice.",6:"Ripe mango blended with yogurt.",7:"Strawberries, banana and milk.",8:"Kiwi, spinach, apple and lime.",9:"Grilled chicken, egg and fresh veg.",10:"Golden fries with house seasoning."}},
-bn:{brand:"হাসান’স জুস কর্নার",menu:"মেনু",cart:"কার্ট",heroH:"অর্ডার করলেই তাজা জুস।",heroP:"কোল্ড-প্রেসড ফলের জুস, ঘন স্মুদি আর মুখরোচক স্ন্যাক্স, পৌঁছে যাবে আপনার দরজায়।",orderNow:"এখনই অর্ডার করুন",
-p1:"১০০% তাজা ফল",p1s:"কোনো বাড়তি চিনি নেই",p2:"দ্রুত ডেলিভারি",p2s:"৮০০ টাকার বেশি অর্ডারে ফ্রি",p3:"ক্যাশ অন ডেলিভারি",p3s:"দরজায় টাকা পরিশোধ",
-menuH:"আমাদের মেনু",menuSub:"অর্ডার শুরু করতে “যোগ করুন” চাপুন।",All:"সব",Juices:"জুস",Smoothies:"স্মুদি",Bites:"স্ন্যাক্স",add:"যোগ করুন",
+trackTitle:"Track your order",trackIntro:"Enter the order number from your receipt and the phone number used at checkout.",trackNoLabel:"Order number",trackPhoneLabel:"Phone number",trackBtn:"Track order",trackHint:"Your order number is shown on the order receipt.",trackLoading:"Checking your order…",trackNotFound:"Order not found. Check the order number and phone number.",trackError:"Could not check the order. Please try again.",trackDate:"Order placed",trackStages:["Order Placed","Confirmed","Preparing","On the Way","Completed"],trackCancelled:"This order has been cancelled.",trackUpdated:"Current order status",curStatus:"Current status",
+account:"Account",login:"Log in / Sign up",loginIntro:"Log in with your phone number and password.",email:"Email",sendCode:"Send code",guestOk:"You can also order without logging in.",
+eEmail:"Enter a valid email address.",codeSent:e=>`We sent a 6-digit code to ${e}.`,code:"6-digit code",verify:"Verify & log in",resend:"Resend code",changeEmail:"← Use a different email",eCode:"Enter the 6-digit code.",codeBad:"Wrong or expired code. Try again.",sendFail:"Could not send the code. Try again.",
+loggedIn:"Logged in",loggedOut:"Logged out",profile:"My profile",saveProf:"Save profile",saved:"Profile saved",profHint:"Your name and address are saved to your account.",myOrders:"My orders",refresh:"Refresh",logout:"Log out",noOrders:"No orders yet.",ordersFail:"Could not load your orders.",
+cancelled:"Cancelled",profMissing:"We could not find your profile details. Please log out and log in again.",saveFail:"Could not save your profile. Please try again.",orderNote:"Note",itemsL:"Items",password:"Password",confirmPass:"Confirm password",loginBtn:"Log in",regBtn:"Create account",toReg:"New here? Create an account",toLogin:"← I already have an account",regTitle:"Create account",ePass:"Password must be 8–72 characters.",ePass2:"Passwords do not match.",regOk:"Registration successful. Please log in.",loginNeeded:"Please log in to place your order.",authFail:"Could not reach the server. Check your connection and try again.",profPhone:"Phone (cannot be changed)",
+N:{},D:{}},
+bn:{brand:"হাসান’স জুস কর্নার",menu:"মেনু",trackNav:"ট্র্যাক",cart:"কার্ট",heroH:"অর্ডার করলেই তাজা জুস।",heroP:"কোল্ড-প্রেসড ফলের জুস, ঘন স্মুদি আর মুখরোচক স্ন্যাক্স, পৌঁছে যাবে আপনার দরজায়।",orderNow:"এখনই অর্ডার করুন",
+p1:"১০০% তাজা ফল",p1s:"কোনো বাড়তি চিনি নেই",p2:"দ্রুত ডেলিভারি",p3:"ক্যাশ অন ডেলিভারি",p3s:"দরজায় টাকা পরিশোধ",
+menuH:"আমাদের মেনু",menuSub:"অর্ডার শুরু করতে “যোগ করুন” চাপুন।",All:"সব",add:"যোগ করুন",loading:"পণ্য লোড হচ্ছে…",loadFail:"পণ্য লোড করা যায়নি।",reload:"আবার লোড করুন",noProducts:"কোনো পণ্য পাওয়া যায়নি",
 hours:"প্রতিদিন সকাল ৯টা থেকে রাত ১১টা পর্যন্ত খোলা",cartT:"আপনার কার্ট",empty:"আপনার কার্ট খালি।",emptyS:"শুরু করতে একটি পানীয় যোগ করুন।",sub:"সাবটোটাল",del:"ডেলিভারি চার্জ",free:"ফ্রি",total:"সর্বমোট",
 goCheckout:"চেকআউটে যান",checkout:"চেকআউট",back:"← কার্টে ফিরে যান",name:"পূর্ণ নাম",phone:"ফোন নম্বর",phoneHint:"বাংলাদেশি মোবাইল নম্বর, যেমন ০১৭১২ ৩৪৫৬৭৮ বা +৮৮০১৭১২৩৪৫৬৭৮",
 addr:"ডেলিভারির ঠিকানা",note:"রান্নাঘরের জন্য নোট (ঐচ্ছিক)",phName:"আপনার নাম",phAddr:"বাড়ি, রোড, এলাকা, শহর",phNote:"কম বরফ, চিনি ছাড়া…",
 eName:"আপনার পূর্ণ নাম লিখুন।",ePhone:"সঠিক বাংলাদেশি মোবাইল নম্বর দিন (০১XXXXXXXXX)।",eAddr:"ডেলিভারির পূর্ণ ঠিকানা লিখুন।",
 payTotal:"ডেলিভারিতে পরিশোধযোগ্য",place:"অর্ডার করুন",thanks:"ধন্যবাদ",placed:"অর্ডার সম্পন্ন হয়েছে!",
-doneMsg:(n,p)=>`ধন্যবাদ, ${n}! প্রয়োজন হলে আমরা ${p} নম্বরে ফোন করব। আপনার অর্ডার তৈরি হচ্ছে।`,backMenu:"মেনুতে ফিরে যান",
+doneMsg:(n,p)=>`ধন্যবাদ, ${n}! প্রয়োজন হলে আমরা ${p} নম্বরে ফোন করব। আপনার অর্ডার তৈরি হচ্ছে।`,backMenu:"মেনুতে ফিরে যান",trackThis:"এই অর্ডার ট্র্যাক করুন",
 orderNo:"অর্ডার",deliverTo:"ডেলিভারির ঠিকানা",payOn:"সর্বমোট (ডেলিভারিতে পরিশোধ)",added:"যোগ হয়েছে",orderFail:"অর্ডার করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
-trackTitle:"অর্ডার ট্র্যাক করুন",trackIntro:"রসিদে থাকা অর্ডার নম্বর এবং অর্ডার করার সময় ব্যবহৃত ফোন নম্বর লিখুন।",trackNoLabel:"অর্ডার নম্বর",trackPhoneLabel:"ফোন নম্বর",trackBtn:"অর্ডার ট্র্যাক করুন",trackHint:"আপনার অর্ডার নম্বর অর্ডারের রসিদে রয়েছে।",trackLoading:"অর্ডার খোঁজা হচ্ছে…",trackNotFound:"অর্ডার পাওয়া যায়নি। অর্ডার নম্বর ও ফোন নম্বর যাচাই করুন।",trackError:"অর্ডারের তথ্য পাওয়া যায়নি। আবার চেষ্টা করুন।",trackDate:"অর্ডারের সময়",trackStages:["অর্ডার করা হয়েছে","নিশ্চিত হয়েছে","তৈরি হচ্ছে","পথে আছে","সম্পন্ন হয়েছে"],trackCancelled:"এই অর্ডারটি বাতিল করা হয়েছে।",trackUpdated:"বর্তমান অর্ডার স্ট্যাটাস",
-N:{1:"তাজা কমলার জুস",2:"তরমুজের জুস",3:"আনারসের জুস",4:"গাজরের জুস",5:"লেবু-পুদিনা শরবত",6:"আমের স্মুদি",7:"স্ট্রবেরি স্মুদি",8:"কিউই গ্রিন স্মুদি",9:"ক্লাব স্যান্ডউইচ",10:"ক্রিস্পি ফ্রাই"},
-D:{1:"মিষ্টি কমলা চিপে তৈরি।",2:"ঠান্ডা, হালকা আর তৃষ্ণা মেটানো।",3:"মিষ্টি-টক ট্রপিক্যাল স্বাদ।",4:"গাজর, কমলা আর একটু আদা।",5:"তাজা লেবু, পুদিনা আর ক্রাশড আইস।",6:"পাকা আম আর দইয়ের স্মুদি।",7:"স্ট্রবেরি, কলা আর দুধ।",8:"কিউই, পালং, আপেল আর লেবু।",9:"গ্রিলড চিকেন, ডিম আর তাজা সবজি।",10:"বিশেষ মশলায় সোনালি ফ্রাই।"}}};
-// Products are loaded automatically from the Admin Dashboard via Supabase.
-let MENU=[];
+trackTitle:"অর্ডার ট্র্যাক করুন",trackIntro:"রসিদে থাকা অর্ডার নম্বর এবং অর্ডার করার সময় ব্যবহৃত ফোন নম্বর লিখুন।",trackNoLabel:"অর্ডার নম্বর",trackPhoneLabel:"ফোন নম্বর",trackBtn:"অর্ডার ট্র্যাক করুন",trackHint:"আপনার অর্ডার নম্বর অর্ডারের রসিদে রয়েছে।",trackLoading:"অর্ডার খোঁজা হচ্ছে…",trackNotFound:"অর্ডার পাওয়া যায়নি। অর্ডার নম্বর ও ফোন নম্বর যাচাই করুন।",trackError:"অর্ডারের তথ্য পাওয়া যায়নি। আবার চেষ্টা করুন।",trackDate:"অর্ডারের সময়",trackStages:["অর্ডার করা হয়েছে","নিশ্চিত হয়েছে","তৈরি হচ্ছে","পথে আছে","সম্পন্ন হয়েছে"],trackCancelled:"এই অর্ডারটি বাতিল করা হয়েছে।",trackUpdated:"বর্তমান অর্ডার স্ট্যাটাস",curStatus:"বর্তমান অবস্থা",
+account:"অ্যাকাউন্ট",login:"লগইন / সাইন আপ",loginIntro:"ফোন নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।",email:"ইমেইল",sendCode:"কোড পাঠান",guestOk:"লগইন ছাড়াও অর্ডার করা যাবে।",
+eEmail:"সঠিক ইমেইল ঠিকানা দিন।",codeSent:e=>`${e} ঠিকানায় ৬ ডিজিটের কোড পাঠানো হয়েছে।`,code:"৬ ডিজিটের কোড",verify:"যাচাই করে লগইন",resend:"আবার কোড পাঠান",changeEmail:"← অন্য ইমেইল ব্যবহার করুন",eCode:"৬ ডিজিটের কোড লিখুন।",codeBad:"কোড ভুল বা মেয়াদ শেষ। আবার চেষ্টা করুন।",sendFail:"কোড পাঠানো যায়নি। আবার চেষ্টা করুন।",
+loggedIn:"লগইন হয়েছে",loggedOut:"লগআউট হয়েছে",profile:"আমার প্রোফাইল",saveProf:"প্রোফাইল সেভ করুন",saved:"প্রোফাইল সেভ হয়েছে",profHint:"আপনার নাম ও ঠিকানা অ্যাকাউন্টে সংরক্ষিত থাকবে।",myOrders:"আমার অর্ডার",refresh:"রিফ্রেশ",logout:"লগআউট",noOrders:"এখনো কোনো অর্ডার নেই।",ordersFail:"আপনার অর্ডার লোড করা যায়নি।",
+cancelled:"বাতিল",profMissing:"আপনার প্রোফাইলের তথ্য পাওয়া যায়নি। লগআউট করে আবার লগইন করুন।",saveFail:"প্রোফাইল সেভ করা যায়নি। আবার চেষ্টা করুন।",orderNote:"নোট",itemsL:"আইটেম",password:"পাসওয়ার্ড",confirmPass:"পাসওয়ার্ড নিশ্চিত করুন",loginBtn:"লগইন",regBtn:"অ্যাকাউন্ট খুলুন",toReg:"নতুন? অ্যাকাউন্ট খুলুন",toLogin:"← আমার অ্যাকাউন্ট আছে",regTitle:"অ্যাকাউন্ট খুলুন",ePass:"পাসওয়ার্ড ৮ থেকে ৭২ অক্ষরের হতে হবে।",ePass2:"পাসওয়ার্ড দুটি মিলছে না।",regOk:"রেজিস্ট্রেশন সফল হয়েছে। এখন লগইন করুন।",loginNeeded:"অর্ডার করতে আগে লগইন করুন।",authFail:"সার্ভারের সাথে যোগাযোগ করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",profPhone:"ফোন (পরিবর্তনযোগ্য নয়)",
+N:{},D:{}}};
+T.en.p2s="Free over ৳800";
 const $=id=>document.getElementById(id);
-let lang="en",cat="All",cart={};
+let lang="en",cat="All",cart={},MENU=[],user=null,busy=false,lastOrder=null;
 try{cart=JSON.parse(localStorage.getItem("hjc-cart")||"{}")||{};lang=localStorage.getItem("hjc-lang")||((navigator.language||"").slice(0,2)==="bn"?"bn":"en")}catch(e){}
 if(lang!=="bn")lang="en";
-const t=k=>T[lang][k];
+const t=k=>{const v=T[lang][k];return v!==undefined?v:T.en[k]};
 const num=n=>{const s=Number(n).toLocaleString("en-US");return lang==="bn"?s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):s};
 const money=n=>"৳"+num(n);
 const save=()=>{try{localStorage.setItem("hjc-cart",JSON.stringify(cart))}catch(e){}};
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const find=id=>MENU.find(m=>String(m.id)===String(id));
 const ids=()=>Object.keys(cart).filter(i=>find(i)&&cart[i]>0);
 const sub=()=>ids().reduce((s,i)=>s+find(i).p*cart[i],0);
 const delivery=s=>s===0||s>=FREE?0:DEL;
-const toast=m=>{const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1800)};
-const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const ascii=s=>String(s).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+const validBD=p=>/^(?:\+?88)?01[3-9]\d{8}$/.test(ascii(p).replace(/[\s\-()]/g,""));
+const toast=(m,bad)=>{const e=$("toast");e.textContent=m;e.classList.toggle("bad",!!bad);e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2400)};
+const getProf=()=>{return{name:(prof&&prof.full_name)||"",phone:(prof&&prof.phone)||"",address:(prof&&prof.address)||""}};
 
-function ctrl(id){const q=cart[id]||0;return q?`<div class="qty"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${num(q)}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}">${t("add")}</button>`}
-function emojiFor(m){const x=(m.name+" "+m.c).toLowerCase();if(x.includes("orange")||x.includes("কমলা"))return "🍊";if(x.includes("mango")||x.includes("আম"))return "🥭";if(x.includes("watermelon")||x.includes("তরমুজ"))return "🍉";if(x.includes("pineapple")||x.includes("আনারস"))return "🍍";if(x.includes("strawberry"))return "🍓";if(x.includes("kiwi"))return "🥝";if(x.includes("coffee"))return "☕";if(x.includes("lassi"))return "🥛";if(x.includes("sandwich"))return "🥪";if(x.includes("fries"))return "🍟";if(x.includes("juice")||x.includes("জুস"))return "🥤";return "🍹"}
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function emojiFor(m){const x=(m.name+" "+m.c).toLowerCase();const map=[["orange","🍊"],["কমলা","🍊"],["mango","🥭"],["আম","🥭"],["watermelon","🍉"],["তরমুজ","🍉"],["pineapple","🍍"],["আনারস","🍍"],["strawberry","🍓"],["kiwi","🥝"],["coffee","☕"],["lassi","🥛"],["sandwich","🥪"],["fries","🍟"],["juice","🥤"],["জুস","🥤"]];for(const [k,v] of map)if(x.includes(k))return v;return "🍹"}
 function imageHTML(m){const em=emojiFor(m);return m.image_url?`<img src="${safe(m.image_url)}" alt="${safe(m.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="emoji" style="display:none">${em}</span>`:`<span class="emoji">${em}</span>`}
 function catLabel(c){if(c==="All")return t("All");if(lang==="bn"){const x={"Juice":"জুস","Juices":"জুস","Smoothies":"স্মুদি","Bites":"স্ন্যাক্স","Coffee":"কফি","Lassi":"লাচ্ছি"};return x[c]||c}return c}
-function categories(){return ["All",...new Set(MENU.map(m=>m.c||"Other"))]}
+function ctrl(id){const q=cart[id]||0;return q?`<div class="qty"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${num(q)}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`:`<button class="add" data-a="inc" data-id="${id}">${t("add")}</button>`}
 function renderMenu(){
- const cats=categories();if(!cats.includes(cat))cat="All";
+ const cats=["All",...new Set(MENU.map(m=>m.c||"Other"))];if(!cats.includes(cat))cat="All";
  $("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${safe(c)}">${safe(catLabel(c))}</button>`).join("");
  const list=MENU.filter(m=>cat==="All"||m.c===cat);
- $("grid").innerHTML=list.length?list.map(m=>`<article class="item"><div class="pic">${imageHTML(m)}</div><div class="body"><h3>${safe(m.name)}</h3><p>${safe(m.d||"")}</p><div class="row"><span class="price">${money(m.p)}</span><span id="ctl${m.id}">${ctrl(m.id)}</span></div></div></article>`).join(""):`<div class="status" style="grid-column:1/-1">${t("noProducts")||"No products available"}</div>`;
+ $("grid").innerHTML=list.length?list.map((m,k)=>`<article class="item" style="animation-delay:${Math.min(k,8)*40}ms"><div class="pic">${imageHTML(m)}</div><div class="body"><h3>${safe(m.name)}</h3><p>${safe(m.d)}</p><div class="row"><span class="price">${money(m.p)}</span><span id="ctl${m.id}">${ctrl(m.id)}</span></div></div></article>`).join(""):`<div class="status" style="grid-column:1/-1">${t("noProducts")}</div>`;
 }
 function renderCart(){
  const l=ids(),s=sub(),d=delivery(s);$("count").textContent=num(l.reduce((a,i)=>a+Number(cart[i]),0));
  if(!l.length){$("lines").innerHTML=`<div class="empty"><div style="font-size:3rem">🛒</div><p>${t("empty")}<br>${t("emptyS")}</p></div>`;$("cartFoot").style.display="none";$("sSub").textContent=$("sDel").textContent=$("sTot").textContent=$("fTot").textContent=money(0)}
  else{$("cartFoot").style.display="";$("lines").innerHTML=l.map(i=>{const m=find(i);return `<div class="line"><div class="e">${imageHTML(m)}</div><div class="t"><b>${safe(m.name)}</b><small>${money(m.p)} · ${money(m.p*cart[i])}</small></div><div class="qty"><button data-a="dec" data-id="${i}" aria-label="−">−</button><span>${num(cart[i])}</span><button data-a="inc" data-id="${i}" aria-label="+">+</button></div></div>`}).join("");$("sSub").textContent=money(s);$("sDel").textContent=d?money(d):t("free");$("sTot").textContent=$("fTot").textContent=money(s+d)}
 }
-function animateAddToCart(button){
- const card=button.closest(".item"),source=card&&card.querySelector(".pic img, .pic .emoji"),target=$("openCart");
- if(!source||!target||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
- if(!a.width||!a.height)return;
- const clone=source.cloneNode(true);clone.classList.add("fly-to-cart");
- clone.style.left=a.left+"px";clone.style.top=a.top+"px";clone.style.width=a.width+"px";clone.style.height=a.height+"px";
- if(source.classList.contains("emoji")){clone.style.display="grid";clone.style.placeItems="center";clone.style.fontSize="3.5rem";clone.style.background="#fff7ed"}
- document.body.appendChild(clone);
- const dx=(b.left+b.width/2)-(a.left+a.width/2),dy=(b.top+b.height/2)-(a.top+a.height/2);
- const animation=clone.animate([
-  {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},
-  {transform:`translate(${dx*.58}px,${dy*.58}px) scale(.48) rotate(12deg)`,opacity:.9,offset:.62},
-  {transform:`translate(${dx}px,${dy}px) scale(.08) rotate(25deg)`,opacity:0}
- ],{duration:800,easing:"cubic-bezier(.22,.75,.25,1)"});
- animation.onfinish=()=>clone.remove();animation.oncancel=()=>clone.remove();
- target.classList.remove("bump");void target.offsetWidth;target.classList.add("bump");
- target.addEventListener("animationend",()=>target.classList.remove("bump"),{once:true});
-}
-function change(id,dl){const m=find(id);if(!m)return;cart[id]=Math.max(0,(cart[id]||0)+dl);if(!cart[id])delete cart[id];save();const c=$("ctl"+id);if(c)c.innerHTML=ctrl(id);renderCart();if(dl>0&&cart[id]===1)toast(m.name+" "+t("added"))}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){if(b.dataset.a==="inc")animateAddToCart(b);change(b.dataset.id,b.dataset.a==="inc"?1:-1);return}const c=e.target.closest(".chip");if(c){cat=c.dataset.c;renderMenu()}});
+function change(id,dl){const m=find(id);if(!m)return;cart[id]=Math.max(0,(cart[id]||0)+dl);if(!cart[id])delete cart[id];save();const c=$("ctl"+id);if(c)c.innerHTML=ctrl(id);renderCart();if(dl>0){const b=$("openCart");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump");if(cart[id]===1)toast(m.name+" "+t("added"))}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){change(b.dataset.id,b.dataset.a==="inc"?1:-1);return}const c=e.target.closest(".chip");if(c){cat=c.dataset.c;renderMenu()}});
 
+/* Drawers */
 let cur="cart";
-function view(v){cur=v;$("vCart").style.display=v==="cart"?"flex":"none";$("vForm").style.display=v==="form"?"flex":"none";$("vDone").style.display=v==="done"?"block":"none";$("dtitle").textContent=t(v==="cart"?"cartT":v==="form"?"checkout":"thanks")}
-const open=()=>{view("cart");renderCart();$("drawer").classList.add("on");$("scrim").classList.add("on")};
-const close=()=>{$("drawer").classList.remove("on");$("scrim").classList.remove("on")};
-$("openCart").onclick=open;$("closeCart").onclick=close;$("scrim").onclick=close;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-$("toCheckout").onclick=()=>view("form");$("back").onclick=()=>view("cart");
+const panes=(ids_,on)=>ids_.forEach(i=>$(i).classList.toggle("on",i===on));
+function view(v){cur=v;panes(["vCart","vForm","vDone"],{cart:"vCart",form:"vForm",done:"vDone"}[v]);$("dtitle").textContent=t(v==="cart"?"cartT":v==="form"?"checkout":"thanks");if(v==="form")prefill()}
+function showScrim(){$("scrim").classList.add("on")}
+function openCart(){closeAcct(true);view("cart");renderCart();$("drawer").classList.add("on");showScrim()}
+function closeCart(k){$("drawer").classList.remove("on");if(!k&&!$("acct").classList.contains("on"))$("scrim").classList.remove("on")}
+let av="aLogin";
+function aview(v){av=v;panes(["aLogin","aReg","aMe"],v);$("atitle").textContent=t(v==="aMe"?"account":v==="aReg"?"regTitle":"login")}
+function openAcct(){closeCart(true);aview(user?"aMe":"aLogin");if(user){fillProfile();loadOrders()}$("acct").classList.add("on");showScrim()}
+function closeAcct(k){$("acct").classList.remove("on");if(!k&&!$("drawer").classList.contains("on"))$("scrim").classList.remove("on")}
+$("openCart").onclick=openCart;$("closeCart").onclick=()=>closeCart();$("openAcct").onclick=openAcct;$("closeAcct").onclick=()=>closeAcct();
+$("scrim").onclick=()=>{closeCart();closeAcct()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeAcct()}});
+$("toCheckout").onclick=()=>{if(!user)return needLogin();view("form")};$("back").onclick=()=>view("cart");
 
-const ascii=s=>s.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
-const validBD=p=>/^(?:\+?88)?01[3-9]\d{8}$/.test(ascii(p).replace(/[\s\-()]/g,""));
+function prefill(){const p=getProf();if(!$("fName").value)$("fName").value=p.name||"";if(!$("fPhone").value)$("fPhone").value=p.phone||"";if(!$("fAddr").value)$("fAddr").value=p.address||""}
+
+/* Order placement (same request structure as before) */
 $("vForm").addEventListener("submit",async e=>{
  e.preventDefault();
+ if(busy)return;
+ if(!user)return needLogin();
  const n=$("fName").value.trim(),p=$("fPhone").value.trim(),a=$("fAddr").value.trim();
  $("eName").textContent=n.length<2?t("eName"):"";
  $("ePhone").textContent=validBD(p)?"":t("ePhone");
  $("eAddr").textContent=a.length<8?t("eAddr"):"";
  if($("eName").textContent||$("ePhone").textContent||$("eAddr").textContent)return;
- const l=ids(),btn=$("vForm").querySelector("[type=submit]"),lbl=btn.textContent;
- btn.disabled=true;btn.textContent="…";
+ const l=ids();if(!l.length){view("cart");return}
+ const btn=$("placeBtn"),lbl=btn.textContent;
+ busy=true;btn.disabled=true;btn.textContent="…";
  let res;
  try{
-  const r0=await fetch(FN_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ascii(p),address:a,note:$("fNote").value.trim(),items:l.map(i=>({id:+i,qty:cart[i]}))})});
-  res=await r0.json();if(!r0.ok)throw new Error(res.error||"error");
- }catch(err){toast(t("orderFail"));btn.disabled=false;btn.textContent=lbl;return}
- btn.disabled=false;btn.textContent=lbl;
+  const headers={"Content-Type":"application/json"};
+  const {data:{session}}=await db.auth.getSession();if(!session||!session.access_token){busy=false;btn.disabled=false;btn.textContent=lbl;needLogin();return}headers["Authorization"]="Bearer "+session.access_token;
+  const r0=await fetch(FN_URL,{method:"POST",headers,body:JSON.stringify({name:n,phone:ascii(p),address:a,note:$("fNote").value.trim(),items:l.map(i=>({id:+i,qty:cart[i]}))})});
+  res=await r0.json();if(!r0.ok){const x=new Error(res.error||"error");x.status=r0.status;throw x}
+ }catch(err){busy=false;btn.disabled=false;btn.textContent=lbl;if(err.status===401){needLogin();return}toast(t("orderFail"),true);return}
+ busy=false;btn.disabled=false;btn.textContent=lbl;
  const no=res.order_no,d=res.delivery_fee,s=res.total-d;
+ lastOrder={no,phone:ascii(p)};
  $("doneMsg").textContent=t("doneMsg")(n,p);
  const r=$("receipt");r.textContent="";
  const row=(x,b)=>{const q=document.createElement("div");q.textContent=x;if(b)q.style.fontWeight="800";r.appendChild(q)};
  row(t("orderNo")+" "+no,1);
  l.forEach(i=>row(`${num(cart[i])} × ${find(i).name} — ${money(find(i).p*cart[i])}`));
  row(t("del")+": "+(d?money(d):t("free")));row(t("payOn")+": "+money(s+d),1);row(t("deliverTo")+": "+a);
- cart={};save();renderMenu();renderCart();view("done");
+ cart={};save();renderMenu();renderCart();view("done");if(user)loadOrders(true);
 });
-$("newOrder").onclick=()=>{$("vForm").reset();close();$("menu").scrollIntoView()};
+$("newOrder").onclick=()=>{$("vForm").reset();closeCart();$("menu").scrollIntoView()};
+$("trackNow").onclick=()=>{if(lastOrder){$("trackNo").value=lastOrder.no;$("trackPhone").value=lastOrder.phone}closeCart();$("trackOrder").scrollIntoView();if(lastOrder)checkOrderStatus(lastOrder.no,lastOrder.phone)};
 
+/* Tracking (existing get_order_status RPC) */
+const stageName=s=>s==="cancelled"?t("cancelled"):(t("trackStages")[STAGES.indexOf(s)]||String(s).replace(/_/g," "));
+const normStatus=s=>String(s||"").toLowerCase().replace(/[\s-]+/g,"_");
+async function checkOrderStatus(orderNo,phone){
+ const result=$("trackResult"),btn=$("trackBtn");
+ result.innerHTML="";btn.disabled=true;btn.textContent=t("trackLoading");
+ try{
+  const {data,error}=await db.rpc("get_order_status",{p_order_no:orderNo,p_phone:ascii(phone)});
+  if(error)throw error;
+  if(!data||data.error||!data.status){result.innerHTML=`<p class="track-error">${safe(t("trackNotFound"))}</p>`;return}
+  const status=normStatus(data.status);
+  const date=data.created_at?new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{timeZone:"Asia/Dhaka",dateStyle:"medium",timeStyle:"short"}).format(new Date(data.created_at)):"";
+  let c=`<h3 style="margin-top:16px">${safe(t("trackUpdated"))}: ${safe(stageName(status))}</h3><p class="track-meta">${safe(data.order_no||orderNo)}${date?" · "+safe(t("trackDate"))+": "+safe(date):""}</p>`;
+  if(status==="cancelled")c+=`<div class="track-cancelled">${safe(t("trackCancelled"))}</div>`;
+  else{const cu=STAGES.indexOf(status);c+='<div class="track-steps">';
+   STAGES.forEach((s,i)=>{const dn=cu>=i;c+=`<div class="track-step ${dn?"done":""} ${cu===i?"current":""}"><span class="track-dot">${dn?"✓":i+1}</span><div class="track-step-copy"><b>${safe(t("trackStages")[i])}</b>${cu===i?`<small>${safe(t("curStatus"))}</small>`:""}</div></div>`});c+="</div>"}
+  result.innerHTML=c;
+ }catch(err){console.error("Order tracking error:",err);result.innerHTML=`<p class="track-error">${safe(t("trackError"))}</p>`}
+ finally{btn.disabled=false;btn.textContent=t("trackBtn")}
+}
+$("trackForm").addEventListener("submit",e=>{e.preventDefault();const no=$("trackNo").value.trim(),ph=$("trackPhone").value.trim();if(no&&ph)checkOrderStatus(no,ph)});
+
+/* Customer account: phone + password via the existing customer_auth Edge Function */
+const AUTH_URL=SUPABASE_URL+"/functions/v1/customer_auth";
+let prof=null,wantCheckout=false,busyA=false;
+const normPhone=p=>ascii(p).replace(/[\s\-()]/g,"").replace(/^\+?88(?=01)/,"");
+async function authCall(body){
+ const r=await fetch(AUTH_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},body:JSON.stringify(body)});
+ let j={};try{j=await r.json()}catch(e){}
+ if(!r.ok||j.error){const x=new Error(j.error||"error");x.srv=true;throw x}
+ return j;
+}
+function needLogin(){wantCheckout=true;openAcct();aview("aLogin");toast(t("loginNeeded"),true)}
+function setBusyA(b,on,lbl){busyA=on;b.disabled=on;b.textContent=on?"…":lbl}
+$("toReg").onclick=()=>aview("aReg");$("toLogin").onclick=()=>aview("aLogin");
+$("aLogin").addEventListener("submit",async e=>{
+ e.preventDefault();if(busyA)return;
+ const ph=normPhone($("lPhone").value),pw=$("lPass").value;
+ $("eLPhone").textContent=validBD(ph)?"":t("ePhone");
+ $("eLPass").textContent=pw.length>=8&&pw.length<=72?"":t("ePass");$("eLogin").textContent="";
+ if($("eLPhone").textContent||$("eLPass").textContent)return;
+ const b=$("loginBtn"),l=b.textContent;setBusyA(b,true,l);
+ try{
+  const j=await authCall({action:"login",phone:ph,password:pw});
+  const {error}=await db.auth.setSession({access_token:j.access_token,refresh_token:j.refresh_token});
+  if(error)throw error;
+  try{localStorage.setItem("hjc-lp",JSON.stringify({id:j.user&&j.user.id,phone:(j.user&&j.user.phone)||ph}))}catch(x){}
+  $("lPass").value="";toast(t("loggedIn"));
+  if(wantCheckout){wantCheckout=false;closeAcct(true);openCart();view("form")}
+ }catch(err){console.error(err);$("eLogin").textContent=err.srv?err.message:t("authFail")}
+ finally{setBusyA(b,false,l)}
+});
+$("aReg").addEventListener("submit",async e=>{
+ e.preventDefault();if(busyA)return;
+ const n=$("rName").value.trim(),ph=normPhone($("rPhone").value),pw=$("rPass").value,pw2=$("rPass2").value;
+ $("eRName").textContent=n.length>=2&&n.length<=80?"":t("eName");
+ $("eRPhone").textContent=validBD(ph)?"":t("ePhone");
+ $("eRPass").textContent=pw.length>=8&&pw.length<=72?"":t("ePass");
+ $("eRPass2").textContent=pw===pw2?"":t("ePass2");$("eReg").textContent="";
+ if($("eRName").textContent||$("eRPhone").textContent||$("eRPass").textContent||$("eRPass2").textContent)return;
+ const b=$("regBtn"),l=b.textContent;setBusyA(b,true,l);
+ try{
+  await authCall({action:"register",phone:ph,password:pw,full_name:n});
+  $("lPhone").value=ph;$("lPass").value="";$("rPass").value=$("rPass2").value="";
+  aview("aLogin");toast(t("regOk"));
+ }catch(err){console.error(err);$("eReg").textContent=err.srv?err.message:t("authFail")}
+ finally{setBusyA(b,false,l)}
+});
+$("logout").onclick=async()=>{try{await db.auth.signOut()}catch(e){}try{localStorage.removeItem("hjc-lp")}catch(x){}toast(t("loggedOut"));$("vForm").reset();aview("aLogin")};
+function setUser(u){
+ const was=user&&user.id;user=u||null;$("acctLbl").textContent=user?t("account"):t("login");
+ if(user){if(was!==user.id)loadProfile()}
+ else{prof=null;$("myOrders").innerHTML="";if($("acct").classList.contains("on")&&av==="aMe")aview("aLogin")}
+}
+db.auth.getSession().then(({data})=>setUser(data&&data.session&&data.session.user)).catch(()=>setUser(null));
+db.auth.onAuthStateChange((_ev,s)=>setTimeout(()=>setUser(s&&s.user),0));
+
+/* Profile: existing customer_profiles table (own row only, enforced by RLS) */
+let profOk=false;
+const PCOLS="user_id,full_name,phone,address";
+async function createProfile(uid){
+ /* Missing row (rare): re-create only the user's OWN row, using the phone verified at login. */
+ let lp={};try{lp=JSON.parse(localStorage.getItem("hjc-lp")||"{}")||{}}catch(e){}
+ const name=String((user&&user.user_metadata&&user.user_metadata.full_name)||"").trim();
+ if(lp.id!==uid||!validBD(lp.phone||"")||name.length<2)return null;
+ const {data,error}=await db.from("customer_profiles").insert({user_id:uid,full_name:name,phone:normPhone(lp.phone)}).select(PCOLS).single();
+ if(error){console.error("Profile create error:",error);return null}
+ return data;
+}
+async function loadProfile(){
+ const uid=user&&user.id;if(!uid)return;
+ let row=null;
+ try{
+  const r=await db.from("customer_profiles").select(PCOLS).eq("user_id",uid).maybeSingle();
+  if(r.error)throw r.error;
+  row=r.data||await createProfile(uid);
+ }catch(e){console.error("Profile error:",e)}
+ if(!user||user.id!==uid)return;
+ prof=row;profOk=!!row;
+ $("eProf").textContent=profOk?"":t("profMissing");
+ fillProfile();
+ if(cur==="form")prefill();
+ if($("acct").classList.contains("on")&&av!=="aMe"){aview("aMe");loadOrders()}
+}
+function fillProfile(){const p=getProf();$("mePhone").textContent=p.phone;$("pName").value=p.name;$("pPhone").value=p.phone;$("pAddr").value=p.address;$("eProf").textContent=profOk||!user?"":t("profMissing")}
+$("saveProf").onclick=async()=>{
+ if(!user)return;
+ if(!profOk){$("eProf").textContent=t("profMissing");return}
+ const n=$("pName").value.trim(),a=$("pAddr").value.trim();
+ $("ePName").textContent=n.length>=2&&n.length<=80?"":t("eName");if($("ePName").textContent)return;
+ if(a.length>300){toast(t("eAddr"),true);return}
+ const b=$("saveProf");b.disabled=true;
+ try{
+  /* only full_name and address are ever sent: user_id and phone are never updated */
+  const upd={full_name:n,address:a,updated_at:new Date().toISOString()};
+  const {data,error}=await db.from("customer_profiles").update(upd).eq("user_id",user.id).select(PCOLS);
+  if(error)throw error;
+  if(!data||!data.length)throw new Error("no profile row updated");
+  prof=data[0];fillProfile();toast(t("saved"));
+ }catch(e){console.error(e);toast(t("saveFail"),true)}
+ finally{b.disabled=false}
+};
+
+/* Order history (own orders only, protected by existing RLS) */
+const openOrd=new Set();
+let ordBusy=false,ordAgain=false;
+async function loadOrders(silent){
+ if(!user)return;
+ if(ordBusy){ordAgain=true;return}          /* never run two refreshes at once */
+ ordBusy=true;const uid=user.id,box=$("myOrders");
+ if(!silent)box.innerHTML=`<div class="status"><div class="spin"></div></div>`;
+ try{
+  const r=await db.from("orders").select("id,order_no,created_at,status,total_amount,subtotal,delivery_fee,address,note").eq("user_id",uid).order("created_at",{ascending:false}).limit(30);
+  if(r.error)throw r.error;
+  const rows=r.data||[],its={};
+  if(rows.length){const q=await db.from("order_items").select("id,order_id,product_name,unit_price,quantity,line_total").in("order_id",rows.map(o=>o.id));if(q.error)throw q.error;(q.data||[]).forEach(i=>(its[i.order_id]=its[i.order_id]||[]).push(i))}
+  if(!user||user.id!==uid)return;
+  if(!rows.length){box.innerHTML=`<div class="status">${t("noOrders")}</div>`;return}
+  const fmt=new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{timeZone:"Asia/Dhaka",dateStyle:"medium",timeStyle:"short"});
+  const li=(a,b)=>`<div class="li"><span>${a}</span><b>${b}</b></div>`;
+  box.innerHTML=rows.map(o=>{
+   const st=normStatus(o.status),dt=o.created_at?fmt.format(new Date(o.created_at)):"";
+   const list=(its[o.id]||[]).map(i=>li(`${num(i.quantity)} × ${safe(i.product_name)} <small style="display:inline">@ ${money(i.unit_price)}</small>`,money(i.line_total!=null?i.line_total:i.unit_price*i.quantity))).join("");
+   return `<details class="ord" data-id="${safe(o.id)}"${openOrd.has(o.id)?" open":""}><summary><div class="top"><span>${safe(o.order_no||String(o.id).slice(0,8))}</span><span class="badge ${st==="cancelled"?"cancelled":""}">${safe(stageName(st))}</span></div><small>${safe(dt)}</small><div style="font-weight:800;color:var(--gm);margin-top:4px">${money(o.total_amount)}</div></summary><div class="det"><small>${t("itemsL")}</small>${list}${o.subtotal!=null?li(t("sub"),money(o.subtotal)):""}${o.delivery_fee!=null?li(t("del"),Number(o.delivery_fee)?money(o.delivery_fee):t("free")):""}${li(t("total"),money(o.total_amount))}${o.address?`<small style="margin-top:8px">${t("deliverTo")}: ${safe(o.address)}</small>`:""}${o.note?`<small>${t("orderNote")}: ${safe(o.note)}</small>`:""}</div></details>`}).join("");
+ }catch(err){console.error("Orders error:",err);if(!silent)box.innerHTML=`<div class="status">${t("ordersFail")}</div>`}
+ finally{ordBusy=false;if(ordAgain){ordAgain=false;loadOrders(true)}}
+}
+$("myOrders").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.id){d.open?openOrd.add(d.dataset.id):openOrd.delete(d.dataset.id)}},true);
+$("refOrders").onclick=()=>loadOrders();
+setInterval(()=>{if(user&&$("acct").classList.contains("on")&&av==="aMe"&&!document.hidden)loadOrders(true)},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user)loadOrders(true)});
+
+/* Language + brand assets */
+function updateBrandAssets(){
+ $("logo").innerHTML=SITE_LOGO?`<img class="logo-img" src="${safe(SITE_LOGO)}" alt="Logo" onerror="this.replaceWith(document.createTextNode('🥤'))">`:"🥤";
+ const em='<span class="art-emoji">🍊</span><span class="art-emoji">🥭</span><span class="art-emoji">🍓</span>';
+ $("showcase").innerHTML=SITE_BANNER?`<img class="banner-img" src="${safe(SITE_BANNER)}" alt="Banner">`:em;
+ const im=$("showcase").querySelector("img");if(im)im.onerror=()=>{$("showcase").innerHTML=em};
+ const ps=$("perks").querySelectorAll(".perk small");if(ps[1])ps[1].textContent=lang==="bn"?num(FREE)+" টাকার বেশি অর্ডারে ফ্রি":"Free over ৳"+num(FREE);
+}
 function applyLang(){
  document.documentElement.lang=lang;document.title=t("brand");
- document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t(k)!==undefined)e.textContent=t(k)});
+ document.querySelectorAll("[data-i]").forEach(e=>{const v=t(e.dataset.i);if(typeof v==="string")e.textContent=v});
  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
  $("lang").textContent=lang==="en"?"বাংলা":"English";
- const perks=lang==="bn"?["🍊","🚚","💵"]:["🍋","🚚","💵"];
- $("perks").innerHTML=[1,2,3].map(i=>`<div class="perk"><i>${perks[i-1]}</i><span>${t("p"+i)}<small>${t("p"+i+"s")}</small></span></div>`).join("");
+ $("trackBtn").textContent=t("trackBtn");$("acctLbl").textContent=user?t("account"):t("login");
+ $("perks").innerHTML=["🍋","🚚","💵"].map((ic,i)=>`<div class="perk"><i>${ic}</i><span>${t("p"+(i+1))}<small>${t("p"+(i+1)+"s")}</small></span></div>`).join("");
  updateBrandAssets();
  $("dtitle").textContent=t(cur==="cart"?"cartT":cur==="form"?"checkout":"thanks");
- renderMenu();renderCart();
+ $("atitle").textContent=t(av==="aMe"?"account":av==="aReg"?"regTitle":"login");
+ renderMenu();renderCart();if(user&&av==="aMe")loadOrders();
 }
 $("lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("hjc-lang",lang)}catch(e){}applyLang()};
-function updateBrandAssets(){
-  $("logo").innerHTML=SITE_LOGO
-    ? `<img class="logo-img" src="${safe(SITE_LOGO)}" alt="Logo" onerror="this.replaceWith(document.createTextNode('🥤'))">`
-    : "🥤";
 
-  $("showcase").innerHTML=SITE_BANNER
-    ? `<img class="banner-img" src="${safe(SITE_BANNER)}" alt="Banner" onerror="this.parentElement.innerHTML='<span class=&quot;art-emoji&quot;>🍊</span><span class=&quot;art-emoji&quot;>🥭</span><span class=&quot;art-emoji&quot;>🍓</span>'">`
-    : '<span class="art-emoji">🍊</span><span class="art-emoji">🥭</span><span class="art-emoji">🍓</span>';
-
-  const perkSmall=$("perks").querySelectorAll(".perk small");
-  if(perkSmall[1]){
-    perkSmall[1].textContent=lang==="bn"
-      ? num(FREE)+" টাকার বেশি অর্ডারে ফ্রি"
-      : "Free over ৳"+num(FREE);
-  }
-}
-
+/* Settings + products from Supabase (existing tables/columns) */
 async function loadSettings(){
-  try{
-    const {data,error}=await db
-      .from("site_settings")
-      .select("delivery_fee,free_delivery_minimum,logo_url,banner_url")
-      .eq("id",1)
-      .single();
-
-    if(error) throw error;
-
-    const fee=Number(data.delivery_fee);
-    const minimum=Number(data.free_delivery_minimum);
-    DEL=Number.isFinite(fee)&&fee>=0?fee:20;
-    FREE=Number.isFinite(minimum)&&minimum>=0?minimum:800;
-    SITE_LOGO=data.logo_url||"";
-    SITE_BANNER=data.banner_url||"";
-
-    updateBrandAssets();
-    renderCart();
-  }catch(err){
-    console.error("Settings loading error:",err);
-    updateBrandAssets();
-    renderCart();
-  }
+ try{
+  const {data,error}=await db.from("site_settings").select("delivery_fee,free_delivery_minimum,logo_url,banner_url").eq("id",1).single();
+  if(error)throw error;
+  const fee=Number(data.delivery_fee),min=Number(data.free_delivery_minimum);
+  DEL=Number.isFinite(fee)&&fee>=0?fee:20;FREE=Number.isFinite(min)&&min>=0?min:800;
+  SITE_LOGO=data.logo_url||"";SITE_BANNER=data.banner_url||"";
+ }catch(err){console.error("Settings loading error:",err)}
+ updateBrandAssets();renderCart();
 }
-
 async function loadProducts(){
- $("grid").innerHTML=`<div class="status" style="grid-column:1/-1">${t("loading")||"Loading products…"}</div>`;
+ $("grid").innerHTML=`<div class="status" style="grid-column:1/-1"><div class="spin"></div>${t("loading")}</div>`;
  try{
   const {data,error}=await db.from("products").select("menu_key,name,description,price,category,image_url,is_available").eq("is_available",true).order("menu_key",{ascending:true});
   if(error)throw error;
   MENU=(data||[]).filter(p=>p.menu_key!==null&&p.menu_key!==undefined).map(p=>({id:Number(p.menu_key),name:p.name||"Product",d:p.description||"",p:Number(p.price)||0,c:p.category||"Other",image_url:p.image_url||""})).filter(p=>Number.isInteger(p.id)&&p.id>0);
   const valid={};for(const [id,q] of Object.entries(cart)){if(find(id)&&Number(q)>0)valid[id]=Number(q)}cart=valid;save();cat="All";renderMenu();renderCart();
- }catch(err){console.error("Product loading error:",err);$("grid").innerHTML=`<div class="status" style="grid-column:1/-1">${t("loadFail")||"Could not load products."}<br><button class="add" onclick="loadProducts()">Reload</button></div>`}
+ }catch(err){console.error("Product loading error:",err);$("grid").innerHTML=`<div class="status" style="grid-column:1/-1">${t("loadFail")}<br><button class="add" onclick="loadProducts()">${t("reload")}</button></div>`}
 }
-
-async function checkOrderStatus(orderNo, phone){
-  const result=$("trackResult"),btn=$("trackBtn");
-  result.innerHTML="";
-  btn.disabled=true;btn.textContent=t("trackLoading");
-  try{
-    const {data,error}=await db.rpc("get_order_status",{
-      p_order_no:orderNo,
-      p_phone:ascii(phone)
-    });
-    if(error)throw error;
-    if(!data||data.error||!data.status){
-      result.innerHTML=`<p class="track-error">${safe(t("trackNotFound"))}</p>`;
-      return;
-    }
-    const status=String(data.status).toLowerCase().replace(/[\s-]+/g,"_");
-    const stages=["pending","confirmed","preparing","on_the_way","completed"];
-    const date=data.created_at?new Intl.DateTimeFormat(lang==="bn"?"bn-BD":"en-GB",{
-      timeZone:"Asia/Dhaka",dateStyle:"medium",timeStyle:"short"
-    }).format(new Date(data.created_at)):"";
-    let content=`<h3>${safe(t("trackUpdated"))}: ${safe(status.replace(/_/g," "))}</h3>`;
-    content+=`<p class="track-meta">${safe(data.order_no||orderNo)}${date?" · "+safe(t("trackDate"))+": "+safe(date):""}</p>`;
-    if(status==="cancelled"){
-      content+=`<div class="track-cancelled">${safe(t("trackCancelled"))}</div>`;
-    }else{
-      const current=stages.indexOf(status);
-      content+='<div class="track-steps">';
-      stages.forEach((s,i)=>{
-        const done=current>=i;
-        content+=`<div class="track-step ${done?"done":""} ${current===i?"current":""}">
-          <span class="track-dot">${done?"✓":i+1}</span>
-          <div class="track-step-copy"><b>${safe(t("trackStages")[i])}</b>
-          ${current===i?`<small>${safe(lang==="bn"?"বর্তমান অবস্থা":"Current status")}</small>`:""}</div>
-        </div>`;
-      });
-      content+="</div>";
-    }
-    result.innerHTML=content;
-  }catch(err){
-    console.error("Order tracking error:",err);
-    result.innerHTML=`<p class="track-error">${safe(t("trackError"))}</p>`;
-  }finally{
-    btn.disabled=false;btn.textContent=t("trackBtn");
-  }
-}
-$("trackForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const no=$("trackNo").value.trim(),phone=$("trackPhone").value.trim();
-  if(!no||!phone)return;
-  checkOrderStatus(no,phone);
-});
-
 applyLang();loadSettings();loadProducts();
 </script>
 </body>
