@@ -368,7 +368,7 @@ $("vForm").addEventListener("submit",async e=>{
   const {data:{session}}=await db.auth.getSession();if(!session||!session.access_token){busy=false;btn.disabled=false;btn.textContent=lbl;needLogin();return}headers["Authorization"]="Bearer "+session.access_token;
   const r0=await fetch(FN_URL,{method:"POST",headers,body:JSON.stringify({name:n,phone:ascii(p),address:a,note:$("fNote").value.trim(),items:l.map(i=>({id:+i,qty:cart[i]}))})});
   res=await r0.json();if(!r0.ok){const x=new Error(res.error||"error");x.status=r0.status;throw x}
- }catch(err){busy=false;btn.disabled=false;btn.textContent=lbl;if(err.status===401){needLogin();return}toast(t("orderFail"),true);return}
+ }catch(err){busy=false;btn.disabled=false;btn.textContent=lbl;if(err.status===401){needLogin();return}console.error("place-order error:",err);toast(t("orderFail")+(err.status?" ["+err.status+"] "+err.message:" [network/CORS]"),true);return}
  busy=false;btn.disabled=false;btn.textContent=lbl;
  const no=res.order_no,d=res.delivery_fee,s=res.total-d;
  lastOrder={no,phone:ascii(p)};
