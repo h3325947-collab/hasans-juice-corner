@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hasan’s Juice Corner</title>
+<script>document.documentElement.classList.add("js")</script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#16a34a;--gd:#14532d;--gm:#15803d;--pale:#dcfce7;--bg:#f6fdf8;--card:#fff;--tx:#10281a;--mu:#5b7566;--ln:#d5ecdc;--sh:0 1px 2px rgba(20,83,45,.08),0 10px 28px rgba(22,163,74,.13);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -232,6 +233,150 @@ section.menu h2,.track-card h2{font-size:clamp(1.55rem,6vw,2rem)}
 .track-card{padding:clamp(16px,5vw,22px)}
 .track-section{padding-bottom:clamp(34px,8vw,54px)}
 @media(min-width:1280px){.wrap{max-width:1180px}.hero-copy{width:min(1180px,100%)}}
+
+/* ===== Premium redesign (visual layer only; no logic selectors changed) ===== */
+:root{--deep:#0b3d20;--deeper:#052e16;--lime:#bef264;--orange:#f97316;--sun:#facc15}
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-12px) scale(1.03)}}
+@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,14px) scale(1.08)}}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* header */
+header{background:rgba(11,61,32,.94);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+nav a{border-radius:99px;transition:background .2s,color .2s}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.cartbtn{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 4px 14px rgba(34,197,94,.35)}
+/* hero */
+.hero{background:radial-gradient(110% 90% at 88% 0%,#22c55e 0,transparent 55%),radial-gradient(80% 70% at 0% 100%,rgba(190,242,100,.28) 0,transparent 60%),linear-gradient(135deg,#0b3d20,#14532d 48%,#16a34a)}
+.hero,.hero-slider,.hero-slide{min-height:clamp(360px,52vw,540px)}
+.hero-slider{background:transparent;z-index:1}
+.hero-slide.no-image{background:transparent}
+.hero-slide.no-image::before{background:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--bg);clip-path:ellipse(70% 100% at 50% 100%);z-index:2;pointer-events:none}
+.hero-copy{padding-bottom:clamp(110px,16vw,130px)}
+.hero-controls{bottom:64px;z-index:3}
+.hero-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#bef264,#16a34a 70%);opacity:.3;animation:blob 10s ease-in-out infinite}
+.b1{width:340px;height:340px;right:-90px;top:-100px}
+.b2{width:210px;height:210px;left:-70px;bottom:-70px;opacity:.2;animation-delay:-5s}
+.fruit{position:absolute;font-size:clamp(1.7rem,5vw,3rem);animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.25))}
+.f1{right:6%;top:12%}.f2{right:24%;top:64%;animation-delay:-1.5s}.f3{right:42%;top:9%;animation-delay:-3s}
+.f4{right:3%;bottom:26%;animation-delay:-2s}.f5{right:33%;bottom:20%;animation-delay:-4s}
+.hero-art{display:none}
+@media(min-width:860px){
+ .hero-art{display:block;position:absolute;right:max(24px,calc((100% - 1180px)/2 + 40px));top:50%;transform:translateY(-54%);width:min(380px,34vw);aspect-ratio:1}
+ .hero-art .ring{position:absolute;inset:2%;border-radius:50%;border:2px dashed rgba(255,255,255,.35);animation:spin360 38s linear infinite}
+ .hero-art .disc{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#dcfce7 45%,#86efac 100%);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+ .hero-art .glass{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(7rem,15vw,12rem);animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+ .hero-slide.no-image .hero-copy h1,.hero-slide.no-image .hero-copy p{max-width:min(560px,52%)}
+}
+@media(max-width:700px){.fruit{opacity:.45}}
+.hero-slide.active .hero-copy>*{animation:heroIn .8s both cubic-bezier(.2,.7,.2,1)}
+.hero-slide.active .hero-copy>*:nth-child(2){animation-delay:.12s}
+.hero-slide.active .hero-copy>*:nth-child(3){animation-delay:.24s}
+.hero-slide.active .hero-copy>*:nth-child(4){animation-delay:.36s}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 14px;border-radius:99px;font-weight:800;font-size:.85rem;margin-bottom:14px}
+.cta{background:linear-gradient(135deg,#fde047,#f97316);color:#3b1d00;border-radius:99px;padding:13px 28px;box-shadow:0 12px 26px rgba(249,115,22,.35)}
+.cta:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(249,115,22,.45)}
+.hero-arrow{background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* perk strip */
+.perkbar .box{border-radius:22px;border:1px solid var(--ln)}
+.perk i{border-radius:50%}
+/* section heads */
+.s-head{text-align:center;margin:0 auto 26px;max-width:640px}
+.s-eyebrow{display:inline-block;background:var(--pale);color:var(--gm);font-weight:800;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:8px}
+.s-head h2{font-size:clamp(1.6rem,6vw,2.3rem)}
+.s-head .sub{margin:6px 0 0}
+section.menu .s-head h2{font-size:clamp(1.6rem,6vw,2.3rem)}
+/* categories */
+.cats-sec{padding:clamp(30px,6vw,52px) 0 6px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.catcard{flex:0 1 170px}
+@media(max-width:420px){.catcard{flex-basis:calc(50% - 7px)}}
+.catcard{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--ln);border-radius:24px;padding:18px 10px 14px;color:var(--tx);box-shadow:var(--sh);transition:transform .25s,border-color .25s,background .25s}
+.catcard:hover{transform:translateY(-6px);border-color:var(--g)}
+.catcard[aria-pressed="true"]{border-color:var(--g);background:linear-gradient(180deg,var(--pale),var(--card))}
+.catpic{width:92px;height:92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--pale);border:4px solid var(--card);box-shadow:0 6px 16px rgba(22,163,74,.25);margin-bottom:6px}
+.catpic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.catcard:hover .catpic img{transform:scale(1.12)}
+.catpic .emoji{font-size:2.6rem}
+.catcard b{font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-size:1.05rem;line-height:1.2}
+.catcard small{color:var(--mu);font-weight:700}
+/* products */
+section.menu{padding-top:clamp(30px,6vw,52px)}
+.chips{justify-content:flex-start}
+.chip{border-radius:99px}
+.item{border-radius:24px}
+.pic{position:relative}
+.pic img{transition:transform .6s}
+.item:hover .pic img{transform:scale(1.08)}
+.ptag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);color:#14532d;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add{border-radius:99px;background:linear-gradient(135deg,#22c55e,#15803d);display:inline-flex;align-items:center;gap:4px;box-shadow:0 6px 14px rgba(22,163,74,.3);transition:transform .2s,box-shadow .2s}
+.add::before{content:"+";font-weight:800;font-size:1.1em;line-height:1}
+.add:hover{background:linear-gradient(135deg,#16a34a,#166534);transform:translateY(-2px)}
+.qty{border-radius:99px}
+.qty button{border-radius:50%}
+/* why choose us */
+.why{padding:clamp(34px,6vw,64px) 0;background:linear-gradient(180deg,transparent,var(--pale) 16%,var(--pale) 84%,transparent)}
+.why-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.why-card{background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:24px 22px;box-shadow:var(--sh);transition:transform .25s}
+.why-card:hover{transform:translateY(-6px)}
+.why-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,#dcfce7,#bbf7d0);margin-bottom:12px}
+.why-card h3{font-size:1.2rem;margin-bottom:4px}
+.why-card p{margin:0;color:var(--mu);font-size:.95rem}
+/* promo */
+.promo{padding:clamp(28px,6vw,56px) 0}
+.promo-box{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(120deg,#0b3d20,#15803d 62%,#65a30d);color:#fff;min-height:clamp(220px,40vw,320px);display:flex;align-items:center;box-shadow:var(--sh)}
+.promo-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo-box::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,40,20,.88),rgba(6,40,20,.4) 70%,rgba(6,40,20,.1))}
+.promo-copy{position:relative;z-index:2;padding:clamp(24px,5vw,56px);max-width:580px}
+.promo-copy h2{font-size:clamp(1.6rem,5.5vw,2.6rem);margin:8px 0 10px}
+.promo-copy p{margin:0 0 20px;color:#dcfce7;font-size:clamp(.95rem,2.4vw,1.1rem)}
+.promo .s-eyebrow{background:rgba(255,255,255,.16);color:#fff}
+.promo-art{position:absolute;z-index:1;right:4%;bottom:-6%;font-size:clamp(5rem,16vw,10rem);animation:bob 6s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(0,0,0,.3));pointer-events:none}
+.promo-box.has-img .promo-art{display:none}
+@media(max-width:600px){.promo-art{opacity:.35}}
+/* reviews */
+.reviews{padding:clamp(30px,6vw,56px) 0 clamp(20px,4vw,30px)}
+.revs{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,330px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.revs::-webkit-scrollbar{display:none}
+.rev{scroll-snap-align:start;background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px;position:relative}
+.rev::before{content:"“";position:absolute;right:18px;top:6px;font:800 4.5rem/1 "Baloo 2",serif;color:var(--pale)}
+.stars{color:#f59e0b;letter-spacing:2px;font-size:1.05rem}
+.rev p{margin:0;flex:1;position:relative}
+.rev-by{display:flex;align-items:center;gap:10px;font-weight:800}
+.rev-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#14532d);color:#fff;font-family:"Baloo 2",sans-serif}
+@media(min-width:900px){.revs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}}
+/* tracking card polish */
+.track-card{border-radius:24px}
+.track-section{padding-top:clamp(20px,4vw,34px)}
+/* footer */
+footer{background:linear-gradient(165deg,#0b3d20 0%,#052e16 100%);color:#d1fae5;padding:0;text-align:left;position:relative;border-top:4px solid #16a34a}
+footer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 100% 0%,rgba(190,242,100,.1),transparent 60%)}
+footer h4{margin:0 0 12px;color:#fff;font-size:1.1rem}
+.foot-top{position:relative;display:grid;gap:28px;padding-top:clamp(34px,6vw,54px);padding-bottom:clamp(26px,5vw,38px);grid-template-columns:1.6fr 1fr}
+@media(max-width:600px){.foot-top{grid-template-columns:1fr}}
+.foot-logo{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#22c55e,#14532d);font-size:1.6rem;margin-bottom:10px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.foot-name{display:block;font-family:"Baloo 2","Noto Sans Bengali",sans-serif;font-size:1.4rem;color:#fff}
+.foot-brand p{margin:6px 0;max-width:380px;color:#a7f3d0}
+.foot-links{display:flex;flex-direction:column;gap:8px}
+.foot-links a{color:#d1fae5;text-decoration:none;font-weight:700;width:fit-content;transition:color .2s,transform .2s}
+.foot-links a:hover{color:var(--lime);transform:translateX(4px)}
+.foot-contact{position:relative;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.18);padding:clamp(26px,5vw,36px) 0 calc(clamp(22px,4vw,28px) + env(safe-area-inset-bottom,0px));text-align:center}
+.cpills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
+.cpill{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 22px 8px 8px;transition:transform .25s,background .25s,border-color .25s;text-align:left}
+.cpill:hover{transform:translateY(-3px);background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.cpill i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cpill svg{width:22px;height:22px}
+.cpill.call i{background:#bef264;color:#14532d}
+.cpill.fb i{background:#1877f2;color:#fff}
+.cpill.wa i{background:#25d366;color:#fff}
+.cpill small{display:block;color:#a7f3d0;font-size:.75rem;line-height:1.2}
+.cpill b{display:block;font-size:1.02rem;line-height:1.3}
+@media(max-width:560px){.cpill{width:100%;max-width:340px}}
+.copy{margin:0;color:#86c9a3;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -240,6 +385,7 @@ section.menu h2,.track-card h2{font-size:clamp(1.55rem,6vw,2rem)}
   <nav>
     <a href="#menu" class="hide-m" data-i="menu"></a>
     <a href="#trackOrder" class="hide-m" data-i="trackNav"></a>
+    <a href="#contact" class="hide-m" data-i="contactNav"></a>
     <button class="hbtn" id="lang" aria-label="Language"></button>
     <button class="hbtn acctbtn" id="openAcct" aria-label="Account"><span class="acct-pic" id="acctPic">👤</span><span id="acctLbl"></span></button>
     <button class="cartbtn" id="openCart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 016 0"/></svg><b id="count">0</b></button>
@@ -247,14 +393,42 @@ section.menu h2,.track-card h2{font-size:clamp(1.55rem,6vw,2rem)}
 </div></header>
 
 <main id="top">
-  <section class="hero" id="heroBanner"><div class="hero-slider" id="heroSlider" aria-label="Promotional banners">
+  <section class="hero" id="heroBanner">
+    <div class="hero-fx" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span>
+      <span class="fruit f1">🍊</span><span class="fruit f2">🥭</span><span class="fruit f3">🍋</span><span class="fruit f4">🍉</span><span class="fruit f5">🍍</span>
+      <div class="hero-art"><span class="ring"></span><span class="disc"></span><span class="glass">🍹</span></div>
+    </div>
+    <div class="hero-slider" id="heroSlider" aria-label="Promotional banners">
     <div class="hero-controls" id="heroControls" hidden></div>
   </div></section>
   <div class="perkbar wrap"><div class="box" id="perks"></div></div>
+  <section class="cats-sec rv" id="catsWrap" hidden><div class="wrap">
+    <div class="s-head"><span class="s-eyebrow" data-i="catEyebrow"></span><h2 data-i="catH"></h2><p class="sub" data-i="catSub"></p></div>
+    <div class="cats" id="cats"></div>
+  </div></section>
   <section class="menu" id="menu"><div class="wrap">
-    <h2 data-i="menuH"></h2><p class="sub" data-i="menuSub"></p>
+    <div class="s-head"><span class="s-eyebrow" data-i="menuEyebrow"></span><h2 data-i="menuH"></h2><p class="sub" data-i="menuSub"></p></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
+  </div></section>
+  <section class="why rv" id="why"><div class="wrap">
+    <div class="s-head"><span class="s-eyebrow" data-i="whyEyebrow"></span><h2 data-i="whyH"></h2><p class="sub" data-i="whySub"></p></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-ic">🍊</div><h3 data-i="w1"></h3><p data-i="ws1"></p></div>
+      <div class="why-card"><div class="why-ic">🥤</div><h3 data-i="w2"></h3><p data-i="ws2"></p></div>
+      <div class="why-card"><div class="why-ic">🚚</div><h3 data-i="w3"></h3><p data-i="ws3"></p></div>
+      <div class="why-card"><div class="why-ic">📱</div><h3 data-i="w4"></h3><p data-i="ws4"></p></div>
+    </div>
+  </div></section>
+  <section class="promo rv" id="promo"><div class="wrap"><div class="promo-box" id="promoBox">
+    <img id="promoImg" alt="" hidden>
+    <div class="promo-copy"><span class="s-eyebrow" data-i="promoTag"></span><h2 data-i="promoH"></h2><p data-i="promoP"></p><a class="cta" href="#menu" data-i="orderNow"></a></div>
+    <div class="promo-art" aria-hidden="true">🥭🍊</div>
+  </div></div></section>
+  <section class="reviews rv" id="reviews" hidden><div class="wrap">
+    <div class="s-head"><span class="s-eyebrow" data-i="revEyebrow"></span><h2 data-i="revH"></h2><p class="sub" data-i="revSub"></p></div>
+    <div class="revs" id="revs"></div>
   </div></section>
   <section class="track-section" id="trackOrder"><div class="wrap"><div class="track-card">
     <h2 data-i="trackTitle"></h2>
@@ -268,7 +442,21 @@ section.menu h2,.track-card h2{font-size:clamp(1.55rem,6vw,2rem)}
     <div id="trackResult" aria-live="polite"></div>
   </div></div></section>
 </main>
-<footer><p><b data-i="brand"></b></p><p data-i="hours"></p></footer>
+<footer id="contact">
+  <div class="wrap foot-top">
+    <div class="foot-brand"><span class="foot-logo" aria-hidden="true">🥤</span><b class="foot-name" data-i="brand"></b><p data-i="footTag"></p><p data-i="hours"></p></div>
+    <div class="foot-links"><h4 data-i="quick"></h4><a href="#top" data-i="home"></a><a href="#menu" data-i="menu"></a><a href="#trackOrder" data-i="trackNav"></a></div>
+  </div>
+  <div class="foot-contact"><div class="wrap">
+    <h4 data-i="contactH"></h4>
+    <div class="cpills">
+      <a class="cpill call" href="tel:01991570671" aria-label="Call 01991570671"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><span><small data-i="callUs"></small><b>01991570671</b></span></a>
+      <a class="cpill fb" href="https://www.facebook.com/share/1N42Tw3pKU/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></i><span><small data-i="followUs"></small><b>Facebook</b></span></a>
+      <a class="cpill wa" href="https://wa.me/message/XWMBTEOUYNHUP1" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></i><span><small data-i="chatUs"></small><b>WhatsApp</b></span></a>
+    </div>
+    <p class="copy">© <span id="yr"></span> <span data-i="brand"></span>. <span data-i="rights"></span></p>
+  </div></div>
+</footer>
 
 <div class="scrim" id="scrim"></div>
 
@@ -426,7 +614,8 @@ function renderMenu(){
  const cats=["All",...new Set(MENU.map(m=>m.c||"Other"))];if(!cats.includes(cat))cat="All";
  $("chips").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${safe(c)}">${safe(catLabel(c))}</button>`).join("");
  const list=MENU.filter(m=>cat==="All"||m.c===cat);
- $("grid").innerHTML=list.length?list.map((m,k)=>`<article class="item" style="animation-delay:${Math.min(k,8)*40}ms"><div class="pic">${imageHTML(m)}</div><div class="body"><h3>${safe(m.name)}</h3><p>${safe(m.d)}</p><div class="row"><span class="price">${money(m.p)}</span><span id="ctl${m.id}">${ctrl(m.id)}</span></div></div></article>`).join(""):`<div class="status" style="grid-column:1/-1">${t("noProducts")}</div>`;
+ $("grid").innerHTML=list.length?list.map((m,k)=>`<article class="item" style="animation-delay:${Math.min(k,8)*40}ms"><div class="pic">${imageHTML(m)}<span class="ptag">${safe(catLabel(m.c))}</span></div><div class="body"><h3>${safe(m.name)}</h3><p>${safe(m.d)}</p><div class="row"><span class="price">${money(m.p)}</span><span id="ctl${m.id}">${ctrl(m.id)}</span></div></div></article>`).join(""):`<div class="status" style="grid-column:1/-1">${t("noProducts")}</div>`;
+ try{renderCats()}catch(e){console.error("Category render error:",e)}
 }
 function renderCart(){
  const l=ids(),s=sub(),d=delivery(s);$("count").textContent=num(l.reduce((a,i)=>a+Number(cart[i]),0));
@@ -706,6 +895,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&user)load
 function updateBrandAssets(){
  $("logo").innerHTML=SITE_LOGO?`<img class="logo-img" src="${safe(SITE_LOGO)}" alt="Logo" onerror="this.replaceWith(document.createTextNode('🥤'))">`:"🥤";
  const ps=$("perks").querySelectorAll(".perk small");if(ps[1])ps[1].textContent=lang==="bn"?num(FREE)+" টাকার বেশি অর্ডারে ফ্রি":"Free over ৳"+num(FREE);
+ try{paintPromo()}catch(e){}
 }
 function applyLang(){
  document.documentElement.lang=lang;document.title=t("brand");
@@ -718,6 +908,7 @@ function applyLang(){
  $("dtitle").textContent=t(cur==="cart"?"cartT":cur==="form"?"checkout":"thanks");
  $("atitle").textContent=t(av==="aMe"?"profile":av==="aReg"?"regTitle":"login");
  renderMenu();renderCart();if(user&&av==="aMe")loadOrders();
+ try{renderReviews()}catch(e){console.error("Reviews error:",e)}
 }
 $("lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("hjc-lang",lang)}catch(e){}applyLang()};
 
@@ -732,7 +923,7 @@ function renderHeroBanners(){
  const slider=$("heroSlider"),controls=$("heroControls");
  if(!slider||!controls)return;
  if(!HERO_BANNERS.length){
-  slider.innerHTML='<div class="hero-slide active no-image"><div class="hero-copy"></div></div><div class="hero-controls" id="heroControls" hidden></div>';
+  slider.innerHTML='<div class="hero-slide active no-image"><div class="hero-copy"><span class="hero-tag">'+safe(t("heroTag"))+'</span><h1>'+safe(t("heroH"))+'</h1><p>'+safe(t("heroP"))+'</p><a class="cta" href="#menu">'+safe(t("orderNow"))+'</a></div></div><div class="hero-controls" id="heroControls" hidden></div>';
   return;
  }
  slider.innerHTML=HERO_BANNERS.map((b,i)=>{
@@ -786,6 +977,72 @@ async function loadProducts(){
   const valid={};for(const [id,q] of Object.entries(cart)){if(find(id)&&Number(q)>0)valid[id]=Number(q)}cart=valid;save();cat="All";renderMenu();renderCart();
  }catch(err){console.error("Product loading error:",err);$("grid").innerHTML=`<div class="status" style="grid-column:1/-1">${t("loadFail")}<br><button class="add" onclick="loadProducts()">${t("reload")}</button></div>`}
 }
+
+/* ===== Redesign helpers (presentation only) ===== */
+Object.assign(T.en,{
+ contactNav:"Contact",heroTag:"🌿 Fresh • Natural • Delicious",
+ catEyebrow:"Categories",catH:"Explore Our Menu",catSub:"Pick a category and jump straight to your favourites.",itemsN:"items",
+ menuEyebrow:"Fresh picks",menuH:"Popular Products",
+ whyEyebrow:"Why us",whyH:"Why Choose Us",whySub:"Real fruit, made to order, delivered with care.",
+ w1:"Fresh fruit daily",ws1:"Fruit is selected every day and squeezed only when you order.",
+ w2:"Made to order",ws2:"Never pre-made, so every glass tastes fresh.",
+ w3:"Fast delivery",ws3:"Quick delivery straight to your door.",
+ w4:"Easy ordering",ws4:"Order online, track your order and pay on delivery.",
+ promoTag:"Fresh every day",promoH:"Fresh juice, delivered to your door",promoP:"Order online in a minute and track it live. Pay in cash when it arrives.",
+ revEyebrow:"Reviews",revH:"What Our Customers Say",revSub:"Happy sips, happy customers.",
+ footTag:"Fresh juice, smoothies and quick bites, made to order.",quick:"Quick links",home:"Home",
+ contactH:"Contact us",callUs:"Call us",followUs:"Follow us",chatUs:"Chat with us",rights:"All rights reserved."
+});
+Object.assign(T.bn,{
+ contactNav:"যোগাযোগ",heroTag:"🌿 তাজা • প্রাকৃতিক • সুস্বাদু",
+ catEyebrow:"ক্যাটাগরি",catH:"আমাদের মেনু ঘুরে দেখুন",catSub:"ক্যাটাগরি বেছে নিন, পছন্দের পণ্যে সরাসরি যান।",itemsN:"আইটেম",
+ menuEyebrow:"তাজা বাছাই",menuH:"জনপ্রিয় পণ্য",
+ whyEyebrow:"কেন আমরা",whyH:"কেন আমাদের বেছে নেবেন",whySub:"আসল ফল, অর্ডার পেলেই তৈরি, যত্নে পৌঁছে দেওয়া।",
+ w1:"প্রতিদিন তাজা ফল",ws1:"প্রতিদিন বেছে আনা ফল, অর্ডার পেলেই জুস।",
+ w2:"অর্ডার করলেই তৈরি",ws2:"আগে থেকে বানানো নয়, তাই প্রতিটি গ্লাসে তাজা স্বাদ।",
+ w3:"দ্রুত ডেলিভারি",ws3:"আপনার দরজায় দ্রুত পৌঁছে দিই।",
+ w4:"সহজ অর্ডার",ws4:"অনলাইনে অর্ডার করুন, ট্র্যাক করুন, ডেলিভারিতে টাকা দিন।",
+ promoTag:"প্রতিদিন তাজা",promoH:"তাজা জুস, পৌঁছে যাবে আপনার দরজায়",promoP:"এক মিনিটে অনলাইনে অর্ডার করুন, অর্ডার ট্র্যাক করুন। পৌঁছালে ক্যাশে টাকা দিন।",
+ revEyebrow:"রিভিউ",revH:"আমাদের গ্রাহকরা কী বলছেন",revSub:"খুশি গ্রাহক, তৃপ্তির চুমুক।",
+ footTag:"অর্ডার করলেই তৈরি তাজা জুস, স্মুদি আর স্ন্যাক্স।",quick:"দ্রুত লিংক",home:"হোম",
+ contactH:"যোগাযোগ করুন",callUs:"কল করুন",followUs:"ফলো করুন",chatUs:"মেসেজ করুন",rights:"সর্বস্বত্ব সংরক্ষিত।"
+});
+
+/* Explore Our Menu: categories are built from the products already loaded from Supabase */
+function renderCats(){
+ const box=$("cats"),wrap=$("catsWrap");if(!box||!wrap)return;
+ const map=new Map();
+ MENU.forEach(m=>{const c=m.c||"Other";let e=map.get(c);if(!e){e={first:m,n:0};map.set(c,e)}e.n++;if(!e.first.image_url&&m.image_url)e.first=m});
+ box.innerHTML=[...map].map(([c,e])=>`<button type="button" class="catcard" data-cat="${safe(c)}" aria-pressed="${c===cat}"><span class="catpic">${imageHTML(e.first)}</span><b>${safe(catLabel(c))}</b><small>${num(e.n)} ${safe(t("itemsN"))}</small></button>`).join("");
+ wrap.hidden=!map.size;
+}
+$("cats").addEventListener("click",e=>{const b=e.target.closest(".catcard");if(!b)return;cat=b.dataset.cat;renderMenu();$("menu").scrollIntoView({behavior:"smooth"})});
+
+/* Promo banner: uses the existing site_settings.banner_url if the admin has set one */
+function paintPromo(){
+ const i=$("promoImg"),box=$("promoBox");if(!i||!box)return;
+ if(SITE_BANNER){i.onerror=()=>{i.hidden=true;box.classList.remove("has-img")};i.src=SITE_BANNER;i.hidden=false;box.classList.add("has-img")}
+ else{i.hidden=true;box.classList.remove("has-img");i.removeAttribute("src")}
+}
+
+/* Customer reviews.
+   SAMPLE TEXT: replace these with your real customers' reviews (or empty the list to hide the section). */
+const REVIEWS=[
+ {n:"Rahim A.",r:5,en:"The mango smoothie was thick, cold and tasted like real fruit. Delivery was quick too.",bn:"আমের স্মুদিটা ঘন, ঠান্ডা আর আসল ফলের স্বাদের। ডেলিভারিও দ্রুত ছিল।"},
+ {n:"Nusrat J.",r:5,en:"Ordering was simple and I could track my order. The juice arrived fresh and well packed.",bn:"অর্ডার করা সহজ ছিল, ট্র্যাকও করতে পেরেছি। জুস তাজা আর ভালোভাবে প্যাক করা ছিল।"},
+ {n:"Tanvir H.",r:5,en:"Great taste and friendly service. My family now orders every weekend.",bn:"দারুণ স্বাদ আর আন্তরিক সার্ভিস। আমার পরিবার এখন প্রতি সপ্তাহান্তে অর্ডার করে।"}
+];
+function renderReviews(){
+ const box=$("revs"),wrap=$("reviews");if(!box||!wrap)return;
+ wrap.hidden=!REVIEWS.length;
+ box.innerHTML=REVIEWS.map(v=>`<article class="rev"><div class="stars" role="img" aria-label="${v.r} / 5">${"★".repeat(v.r)}${"☆".repeat(5-v.r)}</div><p>${safe(lang==="bn"?v.bn:v.en)}</p><div class="rev-by"><span class="rev-av" aria-hidden="true">${safe(v.n.charAt(0))}</span><span>${safe(v.n)}</span></div></article>`).join("");
+}
+
+/* Footer year + scroll-reveal (lightweight; content stays visible if IntersectionObserver is missing) */
+$("yr").textContent=new Date().getFullYear();
+(function(){const els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))})();
+
 applyLang();loadSettings();loadProducts();loadHeroBanners();
 </script>
 </body>
