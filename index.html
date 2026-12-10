@@ -281,6 +281,20 @@ nav a:hover{background:rgba(255,255,255,.12);color:#fff}
 .cta{background:linear-gradient(135deg,#fde047,#f97316);color:#3b1d00;border-radius:99px;padding:13px 28px;box-shadow:0 12px 26px rgba(249,115,22,.35)}
 .cta:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(249,115,22,.45)}
 .hero-arrow{background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+/* admin banner slides (with image): show the whole image, no crop, no wave/overlap */
+.hero:has(.hero-slide.active:not(.no-image)),.hero:has(.hero-slide.active:not(.no-image)) .hero-slider{min-height:0}
+.hero-slide:not(.no-image){min-height:0;align-items:stretch}
+.hero-slide:not(.no-image)::before{background:none}
+.hero-slide:not(.no-image)>img{position:relative;inset:auto;display:block;width:100%;height:auto;object-fit:contain}
+.hero-slide:not(.no-image) .hero-copy{position:absolute;inset:0;width:auto;margin:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:12px 16px 28px max(18px,calc((100% - 1080px)/2 + 24px));background:linear-gradient(90deg,rgba(0,0,0,.55),transparent 70%)}
+.hero-slide:not(.no-image) .hero-copy h1{font-size:clamp(1.05rem,4.6vw,2.6rem);max-width:min(620px,70%)}
+.hero-slide:not(.no-image) .hero-copy p{margin:0 0 6px;font-size:clamp(.78rem,2.2vw,1.05rem);max-width:min(560px,70%);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-slide:not(.no-image) .cta{padding:8px 18px;font-size:clamp(.8rem,2.4vw,1rem)}
+.hero:has(.hero-slide.active:not(.no-image))::after{display:none}
+.hero:has(.hero-slide.active:not(.no-image)) .hero-controls{bottom:10px}
+.hero:has(.hero-slide.active:not(.no-image)) .hero-fx{display:none}
+.hero:has(.hero-slide.active:not(.no-image))+.perkbar{margin-top:18px}
 /* perk strip */
 .perkbar .box{border-radius:22px;border:1px solid var(--ln)}
 .perk i{border-radius:50%}
@@ -349,6 +363,15 @@ section.menu{padding-top:clamp(30px,6vw,52px)}
 .rev-by{display:flex;align-items:center;gap:10px;font-weight:800}
 .rev-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#22c55e,#14532d);color:#fff;font-family:"Baloo 2",sans-serif}
 @media(min-width:900px){.revs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}}
+
+.rev-cta{text-align:center;margin-top:8px}
+.rev-btn{background:var(--card);color:var(--gm);border:1.5px solid var(--g);border-radius:99px;padding:10px 24px;font-weight:800;transition:background .2s,color .2s}
+.rev-btn:hover{background:var(--g);color:#fff}
+.rev-form{max-width:520px;margin:16px auto 0;background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+.rate{display:flex;gap:4px;justify-content:center;margin-bottom:10px}
+.rate button{background:none;border:0;font-size:2rem;line-height:1;color:var(--ln);padding:2px 4px;transition:transform .15s,color .15s}
+.rate button.on{color:#f59e0b}
+.rate button:hover{transform:scale(1.15)}
 /* tracking card polish */
 .track-card{border-radius:24px}
 .track-section{padding-top:clamp(20px,4vw,34px)}
@@ -429,6 +452,14 @@ footer h4{margin:0 0 12px;color:#fff;font-size:1.1rem}
   <section class="reviews rv" id="reviews" hidden><div class="wrap">
     <div class="s-head"><span class="s-eyebrow" data-i="revEyebrow"></span><h2 data-i="revH"></h2><p class="sub" data-i="revSub"></p></div>
     <div class="revs" id="revs"></div>
+    <p class="status" id="revEmpty" hidden data-i="revNone"></p>
+    <div class="rev-cta"><button type="button" class="rev-btn" id="revWrite" data-i="revWrite"></button></div>
+    <form class="rev-form" id="revForm" hidden novalidate>
+      <div class="rate" id="rate" role="radiogroup" aria-label="Rating"><button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button></div>
+      <textarea id="revText" rows="3" maxlength="500" data-p="revPh"></textarea>
+      <p class="err" id="eRev"></p>
+      <button class="primary" id="revSend" type="submit" data-i="revSend"></button>
+    </form>
   </div></section>
   <section class="track-section" id="trackOrder"><div class="wrap"><div class="track-card">
     <h2 data-i="trackTitle"></h2>
@@ -989,7 +1020,7 @@ Object.assign(T.en,{
  w3:"Fast delivery",ws3:"Quick delivery straight to your door.",
  w4:"Easy ordering",ws4:"Order online, track your order and pay on delivery.",
  promoTag:"Fresh every day",promoH:"Fresh juice, delivered to your door",promoP:"Order online in a minute and track it live. Pay in cash when it arrives.",
- revEyebrow:"Reviews",revH:"What Our Customers Say",revSub:"Happy sips, happy customers.",
+ revEyebrow:"Reviews",revH:"What Our Customers Say",revSub:"Real reviews from our customers.",revNone:"No reviews yet. Be the first to share your experience!",revWrite:"Write a review",revSend:"Submit review",revPh:"Tell us about your order…",revLogin:"Please log in to write a review.",revShort:"Please write at least 5 characters.",revThanks:"Thank you! Your review will appear after approval.",revDup:"You have already submitted a review.",revFail:"Could not submit your review. Please try again.",
  footTag:"Fresh juice, smoothies and quick bites, made to order.",quick:"Quick links",home:"Home",
  contactH:"Contact us",callUs:"Call us",followUs:"Follow us",chatUs:"Chat with us",rights:"All rights reserved."
 });
@@ -1003,7 +1034,7 @@ Object.assign(T.bn,{
  w3:"দ্রুত ডেলিভারি",ws3:"আপনার দরজায় দ্রুত পৌঁছে দিই।",
  w4:"সহজ অর্ডার",ws4:"অনলাইনে অর্ডার করুন, ট্র্যাক করুন, ডেলিভারিতে টাকা দিন।",
  promoTag:"প্রতিদিন তাজা",promoH:"তাজা জুস, পৌঁছে যাবে আপনার দরজায়",promoP:"এক মিনিটে অনলাইনে অর্ডার করুন, অর্ডার ট্র্যাক করুন। পৌঁছালে ক্যাশে টাকা দিন।",
- revEyebrow:"রিভিউ",revH:"আমাদের গ্রাহকরা কী বলছেন",revSub:"খুশি গ্রাহক, তৃপ্তির চুমুক।",
+ revEyebrow:"রিভিউ",revH:"আমাদের গ্রাহকরা কী বলছেন",revSub:"আমাদের গ্রাহকদের আসল মতামত।",revNone:"এখনো কোনো রিভিউ নেই। প্রথম রিভিউটি আপনিই দিন!",revWrite:"রিভিউ লিখুন",revSend:"রিভিউ জমা দিন",revPh:"আপনার অর্ডার সম্পর্কে লিখুন…",revLogin:"রিভিউ লিখতে আগে লগইন করুন।",revShort:"কমপক্ষে ৫টি অক্ষর লিখুন।",revThanks:"ধন্যবাদ! অনুমোদনের পর আপনার রিভিউ দেখানো হবে।",revDup:"আপনি ইতিমধ্যে রিভিউ দিয়েছেন।",revFail:"রিভিউ জমা দেওয়া যায়নি। আবার চেষ্টা করুন।",
  footTag:"অর্ডার করলেই তৈরি তাজা জুস, স্মুদি আর স্ন্যাক্স।",quick:"দ্রুত লিংক",home:"হোম",
  contactH:"যোগাযোগ করুন",callUs:"কল করুন",followUs:"ফলো করুন",chatUs:"মেসেজ করুন",rights:"সর্বস্বত্ব সংরক্ষিত।"
 });
@@ -1025,25 +1056,48 @@ function paintPromo(){
  else{i.hidden=true;box.classList.remove("has-img");i.removeAttribute("src")}
 }
 
-/* Customer reviews.
-   SAMPLE TEXT: replace these with your real customers' reviews (or empty the list to hide the section). */
-const REVIEWS=[
- {n:"Rahim A.",r:5,en:"The mango smoothie was thick, cold and tasted like real fruit. Delivery was quick too.",bn:"আমের স্মুদিটা ঘন, ঠান্ডা আর আসল ফলের স্বাদের। ডেলিভারিও দ্রুত ছিল।"},
- {n:"Nusrat J.",r:5,en:"Ordering was simple and I could track my order. The juice arrived fresh and well packed.",bn:"অর্ডার করা সহজ ছিল, ট্র্যাকও করতে পেরেছি। জুস তাজা আর ভালোভাবে প্যাক করা ছিল।"},
- {n:"Tanvir H.",r:5,en:"Great taste and friendly service. My family now orders every weekend.",bn:"দারুণ স্বাদ আর আন্তরিক সার্ভিস। আমার পরিবার এখন প্রতি সপ্তাহান্তে অর্ডার করে।"}
-];
+/* Customer reviews: only admin-approved rows from the new customer_reviews table (no demo data).
+   If the table does not exist yet, the whole section stays hidden. */
+let REVIEWS=[],reviewsOk=false,revRating=5,revBusy=false;
+async function loadReviews(){
+ try{
+  const {data,error}=await db.from("customer_reviews").select("customer_name,rating,comment,created_at").eq("is_approved",true).order("created_at",{ascending:false}).limit(12);
+  if(error)throw error;REVIEWS=data||[];reviewsOk=true;
+ }catch(err){console.warn("Reviews unavailable:",err);REVIEWS=[];reviewsOk=false}
+ renderReviews();
+}
 function renderReviews(){
  const box=$("revs"),wrap=$("reviews");if(!box||!wrap)return;
- wrap.hidden=!REVIEWS.length;
- box.innerHTML=REVIEWS.map(v=>`<article class="rev"><div class="stars" role="img" aria-label="${v.r} / 5">${"★".repeat(v.r)}${"☆".repeat(5-v.r)}</div><p>${safe(lang==="bn"?v.bn:v.en)}</p><div class="rev-by"><span class="rev-av" aria-hidden="true">${safe(v.n.charAt(0))}</span><span>${safe(v.n)}</span></div></article>`).join("");
+ wrap.hidden=!reviewsOk;$("revEmpty").hidden=!reviewsOk||REVIEWS.length>0;
+ box.innerHTML=REVIEWS.map(v=>{const r=Math.max(1,Math.min(5,Number(v.rating)||5)),n=String(v.customer_name||"Customer");
+  return `<article class="rev"><div class="stars" role="img" aria-label="${r} / 5">${"★".repeat(r)}${"☆".repeat(5-r)}</div><p>${safe(v.comment)}</p><div class="rev-by"><span class="rev-av" aria-hidden="true">${safe(n.charAt(0).toUpperCase())}</span><span>${safe(n)}</span></div></article>`}).join("");
 }
+function paintRate(){$("rate").querySelectorAll("button").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)<=revRating))}
+$("rate").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;revRating=Number(b.dataset.v);paintRate()});
+paintRate();
+$("revWrite").onclick=()=>{if(!user){openAcct();aview("aLogin");toast(t("revLogin"),true);return}$("revForm").hidden=!$("revForm").hidden};
+$("revForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(revBusy)return;
+ if(!user){openAcct();aview("aLogin");toast(t("revLogin"),true);return}
+ const c=$("revText").value.trim();
+ if(c.length<5){$("eRev").textContent=t("revShort");return}
+ $("eRev").textContent="";
+ const name=(getProf().name||"").trim().slice(0,80)||"Customer";
+ const b=$("revSend"),l=b.textContent;revBusy=true;b.disabled=true;b.textContent="…";
+ try{
+  const {error}=await db.from("customer_reviews").insert({user_id:user.id,customer_name:name,rating:revRating,comment:c});
+  if(error){if(error.code==="23505")$("eRev").textContent=t("revDup");else throw error}
+  else{$("revText").value="";$("revForm").hidden=true;toast(t("revThanks"))}
+ }catch(err){console.error("Review submit error:",err);$("eRev").textContent=t("revFail")}
+ finally{revBusy=false;b.disabled=false;b.textContent=l}
+});
 
 /* Footer year + scroll-reveal (lightweight; content stays visible if IntersectionObserver is missing) */
 $("yr").textContent=new Date().getFullYear();
 (function(){const els=document.querySelectorAll(".rv");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))})();
 
-applyLang();loadSettings();loadProducts();loadHeroBanners();
+applyLang();loadSettings();loadProducts();loadHeroBanners();loadReviews();
 </script>
 </body>
 </html>
