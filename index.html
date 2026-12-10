@@ -1068,7 +1068,7 @@ async function loadReviews(){
 }
 function renderReviews(){
  const box=$("revs"),wrap=$("reviews");if(!box||!wrap)return;
- wrap.hidden=!reviewsOk;$("revEmpty").hidden=!reviewsOk||REVIEWS.length>0;
+ wrap.hidden=false;$("revEmpty").hidden=REVIEWS.length>0;
  box.innerHTML=REVIEWS.map(v=>{const r=Math.max(1,Math.min(5,Number(v.rating)||5)),n=String(v.customer_name||"Customer");
   return `<article class="rev"><div class="stars" role="img" aria-label="${r} / 5">${"★".repeat(r)}${"☆".repeat(5-r)}</div><p>${safe(v.comment)}</p><div class="rev-by"><span class="rev-av" aria-hidden="true">${safe(n.charAt(0).toUpperCase())}</span><span>${safe(n)}</span></div></article>`}).join("");
 }
